@@ -13,7 +13,7 @@
 
 ---
 
-## 2. Section-by-Section Skeleton & Page Budget (Target ≤ 8.0 Pages)
+## 2. Section-by-Section Skeleton & Page Budget (Target ≤ {{PAGE_LIMIT}}.0 Pages — {{VENUE}} {{YEAR}})
 
 | Sec | Section Title (Working) | Core Goal (1 Sentence) | Key Claims / RQs Covered | Visuals (Figs / Tables / Algs) | Target Pages | Outline File |
 | :---: | :--- | :--- | :--- | :--- | :---: | :--- |

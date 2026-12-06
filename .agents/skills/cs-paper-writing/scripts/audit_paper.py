@@ -1,15 +1,19 @@
 #!/usr/bin/env python3
-"""Audit an ICML paper workspace, LaTeX manuscript, and optional compiled PDF.
+"""Audit a CS/AI paper workspace, LaTeX manuscript, and optional compiled PDF.
+
+Supports multiple venues (--venue ICML, NeurIPS, ICLR, UAI, AAAI, CVPR, ACL,
+or generic) with venue-aware page limits, anonymization checks, and required
+section checks.
 
 Checks:
-  1. Living Markdown workspace sync (claims, experiments, placeholders)
-  2. LaTeX placeholders, ICML double-blind anonymization, Impact Statement, cross-refs
-  3. Glasman-Deal scientific style & language red flags
-  4. Compiled PDF page budget (ICML 8-page main body limit)
+  1. Living Markdown workspace sync (claims, experiments, placeholders, revisions, citations)
+  2. LaTeX placeholders, double-blind anonymization, venue-required sections, cross-refs
+  3. Glasman-Deal scientific style, ML scholarship, anti-AI-slop & anti-defensive writing
+  4. Compiled PDF page budget & PDF Author metadata anonymization
 
 Modes:
   --mode draft       Informational report during active research (always exits 0).
-  --mode submission  Strict ICML delivery gate (exits 1 if any BLOCKER remains).
+  --mode submission  Strict delivery gate (exits 1 if any BLOCKER remains).
 """
 
 from __future__ import annotations
@@ -51,14 +55,40 @@ REQUIRED_WORKSPACE_FILES = [
 
 SKIP_DIRS = {".git", "build", "out", "_minted", "__pycache__", "node_modules"}
 
+VENUE_DEFAULT_PAGES: dict[str, int] = {
+    "icml": 8,
+    "neurips": 9,
+    "iclr": 10,
+    "uai": 8,
+    "aaai": 7,
+    "cvpr": 8,
+    "iccv": 8,
+    "eccv": 14,
+    "acl": 8,
+    "emnlp": 8,
+    "generic": 8,
+}
+
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Audit collaborative ICML paper workspace, LaTeX source, and compiled PDF."
+        description="Audit collaborative CS/AI paper workspace, LaTeX source, and compiled PDF."
     )
     parser.add_argument("--workspace", type=Path, help="Path to paper_workspace/ directory.")
     parser.add_argument("--tex", type=Path, help="Path to a .tex file or directory of .tex files.")
-    parser.add_argument("--pdf", type=Path, help="Path to compiled ICML PDF for page-limit check.")
+    parser.add_argument("--pdf", type=Path, help="Path to compiled PDF for page-limit & metadata check.")
+    parser.add_argument(
+        "--venue",
+        type=str,
+        default="generic",
+        help="Target venue profile (ICML, NeurIPS, ICLR, UAI, AAAI, CVPR, ACL, or generic).",
+    )
+    parser.add_argument(
+        "--page-limit",
+        type=int,
+        default=None,
+        help="Override main body page limit (auto-detected from --venue if omitted).",
+    )
     parser.add_argument(
         "--mode",
         choices=("draft", "submission"),
@@ -229,7 +259,7 @@ def collect_tex_files(tex_path: Path) -> list[Path]:
     return files
 
 
-def audit_latex(tex_path: Path, mode: str, findings: list[Finding]) -> None:
+def audit_latex(tex_path: Path, venue: str, mode: str, findings: list[Finding]) -> None:
     if not tex_path.exists():
         findings.append(
             Finding("BLOCKER", "latex", str(tex_path), "LaTeX path does not exist.")
@@ -250,6 +280,8 @@ def audit_latex(tex_path: Path, mode: str, findings: list[Finding]) -> None:
     labels: dict[str, str] = {}
     refs: list[tuple[str, str]] = []
     has_impact_statement = False
+    has_checklist = False
+    has_limitations = False
     has_abstract = False
     has_bibliography = False
 
@@ -257,7 +289,9 @@ def audit_latex(tex_path: Path, mode: str, findings: list[Finding]) -> None:
     tex_placeholder_re = re.compile(
         r"\\(tbd|todo|TBD|TODO)\s*\{|\[(NEEDS-REVISION|STALE|CITE-NEEDED)[^\]]*\]|\b(TBD|TODO|FIXME|XXX)\b|\?\?|\\cite[a-zA-Z]*\{\s*\?\s*\}|\\ref\{\s*\?\s*\}"
     )
-    accepted_pkg_re = re.compile(r"\\usepackage\s*\[[^\]]*\baccepted\b[^\]]*\]\s*\{icml")
+    deanon_pkg_re = re.compile(
+        r"\\usepackage\s*\[[^\]]*\b(?:accepted|final)\b[^\]]*\]\s*\{(?:icml|neurips)|\\iclrfinalcopy\b"
+    )
     non_anon_url_re = re.compile(
         r"https?://(?:www\.)?(github\.com|gitlab\.com|bitbucket\.org|huggingface\.co)/[A-Za-z0-9_.-]+",
         re.IGNORECASE,
@@ -269,6 +303,8 @@ def audit_latex(tex_path: Path, mode: str, findings: list[Finding]) -> None:
     )
     ack_section_re = re.compile(r"\\section\*?\{\s*Acknowledg(?:e)?ments?\s*\}", re.IGNORECASE)
     impact_re = re.compile(r"\\section\*?\{\s*(?:Broader\s+)?Impact\s+Statement\s*\}", re.IGNORECASE)
+    checklist_re = re.compile(r"\\section\*?\{\s*(?:NeurIPS\s+)?Paper\s+Checklist\s*\}", re.IGNORECASE)
+    limitations_re = re.compile(r"\\(?:sub)?section\*?\{\s*Limitations\b", re.IGNORECASE)
     contraction_re = re.compile(
         r"\b(don't|can't|won't|isn't|aren't|wasn't|weren't|didn't|doesn't|hasn't|haven't|it's|we're|they're|that's|there's|let's)\b",
         re.IGNORECASE,
@@ -341,6 +377,10 @@ def audit_latex(tex_path: Path, mode: str, findings: list[Finding]) -> None:
             # Structural checks
             if impact_re.search(line):
                 has_impact_statement = True
+            if checklist_re.search(line):
+                has_checklist = True
+            if limitations_re.search(line):
+                has_limitations = True
             if r"\begin{abstract}" in line:
                 has_abstract = True
             if r"\bibliography{" in line or r"\printbibliography" in line or r"\begin{thebibliography}" in line:
@@ -369,13 +409,13 @@ def audit_latex(tex_path: Path, mode: str, findings: list[Finding]) -> None:
                     )
 
             # Anonymization checks
-            if accepted_pkg_re.search(line):
+            if deanon_pkg_re.search(line):
                 findings.append(
                     Finding(
                         gate_sev,
                         "anonymization",
                         loc,
-                        "ICML '[accepted]' package option is active (de-anonymizes paper!).",
+                        "Camera-ready / non-anonymous style option active ([accepted]/[final]/\\iclrfinalcopy) — de-anonymizes paper!",
                     )
                 )
             um = non_anon_url_re.search(line)
@@ -547,21 +587,40 @@ def audit_latex(tex_path: Path, mode: str, findings: list[Finding]) -> None:
             if prose.strip():
                 prev_started_contrast = starts_contrast
 
-    # Global LaTeX structural checks
-    if not has_impact_statement:
+    # Global venue-specific structural checks
+    v_low = venue.lower()
+    if v_low == "icml" and not has_impact_statement:
         findings.append(
             Finding(
                 gate_sev,
-                "icml-compliance",
+                "venue-compliance",
                 str(tex_path),
                 "Missing mandatory ICML 'Impact Statement' section (\\section*{Impact Statement}).",
+            )
+        )
+    if v_low == "neurips" and not has_checklist:
+        findings.append(
+            Finding(
+                gate_sev,
+                "venue-compliance",
+                str(tex_path),
+                "Missing mandatory NeurIPS 'Paper Checklist' section.",
+            )
+        )
+    if v_low in {"acl", "emnlp"} and not has_limitations:
+        findings.append(
+            Finding(
+                gate_sev,
+                "venue-compliance",
+                str(tex_path),
+                f"Missing mandatory {venue.upper()} 'Limitations' section.",
             )
         )
     if not has_abstract:
         findings.append(
             Finding(
                 gate_sev,
-                "icml-compliance",
+                "venue-compliance",
                 str(tex_path),
                 "Missing \\begin{abstract} environment.",
             )
@@ -570,7 +629,7 @@ def audit_latex(tex_path: Path, mode: str, findings: list[Finding]) -> None:
         findings.append(
             Finding(
                 gate_sev,
-                "icml-compliance",
+                "venue-compliance",
                 str(tex_path),
                 "No bibliography command found (\\bibliography / \\printbibliography).",
             )
@@ -600,7 +659,7 @@ def audit_latex(tex_path: Path, mode: str, findings: list[Finding]) -> None:
             )
 
 
-def audit_pdf(pdf_path: Path, mode: str, findings: list[Finding]) -> None:
+def audit_pdf(pdf_path: Path, venue: str, page_limit: int, mode: str, findings: list[Finding]) -> None:
     if not pdf_path.exists():
         findings.append(
             Finding("BLOCKER", "pdf", str(pdf_path), "Compiled PDF not found.")
@@ -667,51 +726,51 @@ def audit_pdf(pdf_path: Path, mode: str, findings: list[Finding]) -> None:
             break
 
     if boundary_page is None:
-        if total_pages > 8:
+        if total_pages > page_limit:
             findings.append(
                 Finding(
                     gate_sev,
-                    "icml-page-limit",
+                    "page-limit",
                     str(pdf_path),
-                    f"PDF has {total_pages} pages and no 'Impact Statement'/'References' boundary was detected; verify main body <= 8 pages.",
+                    f"PDF has {total_pages} pages and no 'Impact Statement'/'References' boundary was detected; verify main body <= {page_limit} pages ({venue}).",
                 )
             )
         else:
             findings.append(
                 Finding(
                     "INFO",
-                    "icml-page-limit",
+                    "page-limit",
                     str(pdf_path),
-                    f"PDF has {total_pages} total page(s) (<= 8 pages).",
+                    f"PDF has {total_pages} total page(s) (<= {page_limit}-page {venue} limit).",
                 )
             )
         return
 
-    if boundary_page <= 8:
+    if boundary_page <= page_limit:
         findings.append(
             Finding(
                 "INFO",
-                "icml-page-limit",
+                "page-limit",
                 str(pdf_path),
-                f"Main body fits within ICML 8-page limit ('{boundary_label}' begins on page {boundary_page} of {total_pages}).",
+                f"Main body fits within {page_limit}-page {venue} limit ('{boundary_label}' begins on page {boundary_page} of {total_pages}).",
             )
         )
-    elif boundary_page == 9 and preceding_chars < 160:
+    elif boundary_page == page_limit + 1 and preceding_chars < 160:
         findings.append(
             Finding(
                 "INFO",
-                "icml-page-limit",
+                "page-limit",
                 str(pdf_path),
-                f"Main body fits cleanly on 8 pages ('{boundary_label}' starts at top of page 9 of {total_pages}).",
+                f"Main body fits cleanly on {page_limit} pages ('{boundary_label}' starts at top of page {boundary_page} of {total_pages}).",
             )
         )
     else:
         findings.append(
             Finding(
                 gate_sev,
-                "icml-page-limit",
+                "page-limit",
                 str(pdf_path),
-                f"Main body appears to exceed ICML 8-page limit ('{boundary_label}' begins on page {boundary_page} with {preceding_chars} chars preceding it on that page).",
+                f"Main body appears to exceed {page_limit}-page {venue} limit ('{boundary_label}' begins on page {boundary_page} with {preceding_chars} chars preceding it on that page).",
             )
         )
 
@@ -722,13 +781,19 @@ def main() -> int:
         print("Provide at least one of --workspace, --tex, or --pdf.", file=sys.stderr)
         return 2
 
+    page_limit = (
+        args.page_limit
+        if args.page_limit is not None
+        else VENUE_DEFAULT_PAGES.get(args.venue.lower(), 8)
+    )
+
     findings: list[Finding] = []
     if args.workspace:
         audit_workspace(args.workspace, args.mode, findings)
     if args.tex:
-        audit_latex(args.tex, args.mode, findings)
+        audit_latex(args.tex, args.venue, args.mode, findings)
     if args.pdf:
-        audit_pdf(args.pdf, args.mode, findings)
+        audit_pdf(args.pdf, args.venue, page_limit, args.mode, findings)
 
     blockers = [f for f in findings if f.severity == "BLOCKER"]
     warnings = [f for f in findings if f.severity == "WARNING"]
@@ -736,6 +801,8 @@ def main() -> int:
 
     if args.json:
         payload = {
+            "venue": args.venue,
+            "page_limit": page_limit,
             "mode": args.mode,
             "summary": {
                 "blockers": len(blockers),
@@ -747,7 +814,7 @@ def main() -> int:
         }
         print(json.dumps(payload, indent=2))
     else:
-        print(f"=== ICML Paper Audit Report (mode: {args.mode}) ===")
+        print(f"=== CS/AI Paper Audit Report (venue: {args.venue}, limit: {page_limit}p, mode: {args.mode}) ===")
         print(f"Summary: {len(blockers)} blocker(s), {len(warnings)} warning(s), {len(infos)} info item(s)\n")
         for group_name, group in (("BLOCKERS", blockers), ("WARNINGS", warnings), ("INFO", infos)):
             if not group:
@@ -759,7 +826,7 @@ def main() -> int:
 
         if args.mode == "submission":
             if blockers:
-                print("RESULT: FAIL — Resolve all BLOCKER items before ICML submission.")
+                print(f"RESULT: FAIL — Resolve all BLOCKER items before {args.venue} submission.")
             else:
                 print("RESULT: PASS — No submission blockers detected (review WARNINGs manually).")
         else:

@@ -1,24 +1,25 @@
 ---
-name: icml-paper-writing
+name: cs-paper-writing
 description: >-
-  Advisor-style, collaborative ICML paper writing workflow grounded in Hilary
+  Advisor-style, collaborative computer science and AI conference paper writing
+  workflow (ICML, NeurIPS, ICLR, UAI, AAAI, CVPR, ACL, etc.) grounded in Hilary
   Glasman-Deal's "Science Research Writing" (2010). Use this skill whenever the
-  user wants to think through, discuss, critique, outline, revise earlier
-  decisions, sync experimental results, draft, or audit an ICML machine learning
-  paper iteratively while running experiments concurrently. Maintains a living
+  user wants to think through, discuss, critique, outline, sync experimental
+  results, update earlier notes, draft, or audit a CS/ML research paper
+  iteratively while running experiments concurrently. Maintains a living
   Markdown workspace of watchouts, discussion notes, claims, experiment logs,
-  and an evolving paper framework through final ICML submission.
+  and an evolving paper framework through final conference submission.
 ---
 
-# ICML Paper Writing Advisor Skill
+# CS / AI Conference Paper Writing Advisor Skill
 
-This skill turns the agent into an **interactive ICML research & writing advisor (导师式协同伙伴)** — NOT an autonomous paper generator.
+This skill turns the agent into an **interactive CS / AI research & writing advisor (导师式协同伙伴)** — NOT an autonomous paper generator.
 
-Grounded in Hilary Glasman-Deal's *Science Research Writing: For Non-Native Speakers of English* (Imperial College Press, 2010) and human ML scholarship standards, the skill helps the author **think through how to frame, design, revise, and write an ICML paper across many sessions while running experiments concurrently**.
+Grounded in Hilary Glasman-Deal's *Science Research Writing: For Non-Native Speakers of English* (Imperial College Press, 2010) and human CS/ML scholarship standards, the skill helps the author **think through how to frame, design, revise, and write a top-venue paper (ICML, NeurIPS, ICLR, UAI, AAAI, CVPR, ACL, etc.) across many sessions while running experiments concurrently**.
 
 ### Writing Authority Hierarchy (Resolve Conflicts in This Order)
-1. **Priority 1 — Primary Foundation (Glasman-Deal, 2010 + Your Target ICML Articles)**: Human scientific writing pedagogy built from 600+ published papers governs paper architecture (hourglass symmetry, section Move models, "wall before bricks", reverse-linear convergence), sentence-level craft (tense-as-meaning, cohesion/signalling, passives & `a`/`the`, frequency/quantity/causality, modal calibration), and vocabulary (Units 1–5 + Appendices A–D).
-2. **Priority 2 — Human ML Scholarship & Official ICML Standards**: Official ICML Author/Reviewer Guidelines (8-page self-contained main body, double-blind rules, Impact Statement, reproducibility) and human ML essays (Lipton & Steinhardt's *Troubling Trends* & *Advice for Authors*) adapt Priority 1 to ML conference expectations (strong baselines, ablations, anti-"mathiness", precise non-anthropomorphic terminology, teaser/pipeline figures).
+1. **Priority 1 — Primary Foundation (Glasman-Deal, 2010 + Your Target Venue Articles)**: Human scientific writing pedagogy built from 600+ published papers governs paper architecture (hourglass symmetry, section Move models, "wall before bricks", reverse-linear convergence), sentence-level craft (tense-as-meaning, cohesion/signalling, passives & `a`/`the`, frequency/quantity/causality, modal calibration), and vocabulary (Units 1–5 + Appendices A–D).
+2. **Priority 2 — Human CS/ML Scholarship & Target Venue Standards**: Official venue Author/Reviewer Guidelines (page limits, double-blind rules, required statements/checklists, reproducibility) and human ML essays (Lipton & Steinhardt's *Troubling Trends* & *Advice for Authors*) adapt Priority 1 to CS/AI conference expectations (strong baselines, ablations, anti-"mathiness", precise non-anthropomorphic terminology, teaser/pipeline figures).
 3. **Priority 3 — AI-Assistance Safety Guardrails (Hygiene Only)**: Operational checks that exist solely to prevent AI-induced defects — zero fabricated metrics/citations (`[TBD]`, `[CITE-NEEDED]`), purging LLM prose clichés, and automated compliance auditing. These guardrails **never** override Priority 1–2 human writing principles.
 
 Through ongoing dialogue, you and the author progressively build:
@@ -64,11 +65,12 @@ Through ongoing dialogue, you and the author progressively build:
 At the start of **every** session:
 
 1. **Locate or Initialize `paper_workspace/`**:
-   - If `paper_workspace/` does not exist yet, suggest initializing it via:
+   - If `paper_workspace/` does not exist yet, confirm the target venue (`ICML`, `NeurIPS`, `ICLR`, `UAI`, `AAAI`, `CVPR`, `ACL`, or custom) and suggest initializing via:
      ```bash
-     python3 .agents/skills/icml-paper-writing/scripts/init_paper_workspace.py --target ./paper_workspace
+     python3 .agents/skills/cs-paper-writing/scripts/init_paper_workspace.py \
+       --target ./paper_workspace --venue ICML --year 2026
      ```
-     *(Adjust path if the skill is installed globally or in another folder.)*
+     *(Adjust `--venue` and script path as needed.)*
 2. **Restore Context First**:
    - Read `paper_workspace/00_paper_hub.md` and skim `paper_workspace/05_watchouts_and_revisions.md` (especially open tensions and `[NEEDS-REVISION]` items).
 3. **Brief Check-In & Agenda Proposal**:
@@ -106,12 +108,12 @@ Initialized safely (idempotent, never overwrites existing notes without `--force
 Treat stages as **fluid working modes**, not a rigid one-way assembly line. Re-entering earlier stages to revise previous thinking is normal and expected! Every interaction follows:
 **Probe & Discuss (2–4 questions) → Surface Watchouts → Check Backward Impact on Earlier Docs → Record Agreed Updates → (Only when requested) Draft Prose**.
 
-### Mode 0: Target ICML Calibration
-* **Load**: [references/icml-adaptation-and-workflow.md](./references/icml-adaptation-and-workflow.md), [references/ai-conference-craft-and-anti-patterns.md](./references/ai-conference-craft-and-anti-patterns.md), [references/advisor-dialogue-and-revision-protocol.md](./references/advisor-dialogue-and-revision-protocol.md)
-* **Think Together**: Discuss the research area, paper archetype (empirical / hybrid / theory), and 3–4 recent ICML target articles. Identify what reviewers in this sub-area expect (baselines, Related Work placement, theory/ablation bar, "Correct + Idea/Result" positioning) and record lessons + early watchouts in `01_target_articles.md` and `05_watchouts_and_revisions.md`.
+### Mode 0: Target Venue Calibration
+* **Load**: [references/venue-adaptation-and-workflow.md](./references/venue-adaptation-and-workflow.md), [references/ai-conference-craft-and-anti-patterns.md](./references/ai-conference-craft-and-anti-patterns.md), [references/advisor-dialogue-and-revision-protocol.md](./references/advisor-dialogue-and-revision-protocol.md)
+* **Think Together**: Discuss the target venue (ICML, NeurIPS, ICLR, UAI, etc.), paper archetype (empirical / hybrid / theory), and 3–4 recent target articles from that venue. Identify what reviewers in this sub-area expect (baselines, Related Work placement, theory/ablation bar, "Correct + Idea/Result" positioning) and record lessons + early watchouts in `01_target_articles.md` and `05_watchouts_and_revisions.md`.
 
 ### Mode 1: Storyline, Claims, Experiment Strategy & Master Framework
-* **Load**: [references/icml-adaptation-and-workflow.md](./references/icml-adaptation-and-workflow.md)
+* **Load**: [references/venue-adaptation-and-workflow.md](./references/venue-adaptation-and-workflow.md)
 * **Think Together**: Challenge and sharpen the core gap, hypothesis, and 3–4 load-bearing claims (`CLM-01`..`CLM-04`). For each claim, ask: *what minimum experiment or proof would convince a skeptical reviewer — or falsify us?*
 * **Distill**: Update `02_storyline_and_claims.md`, register planned/running experiments (`EXP-XX`) in `03_experiment_ledger.md`, sketch the whole-paper framework in `06_paper_outline/00_master_outline.md`, and list initial reviewer traps in `05_watchouts_and_revisions.md`.
 
@@ -142,28 +144,28 @@ Treat stages as **fluid working modes**, not a rigid one-way assembly line. Re-e
   - **Abstract & Title**: Single-paragraph ~150–250 word ICML abstract with verified evaluative numbers; 3 candidate Title Case titles checked for compound-noun ambiguity, prepositions, and scope honesty.
 * **Distill & (When Requested) Draft**: Align `06_paper_outline/introduction.md`, `related_work.md`, and `abstract_title.md` before finalizing `.tex`.
 
-### Mode 6: Critical Mock Review, Language Audit & ICML Delivery Gate
+### Mode 6: Critical Mock Review, Language Audit & Venue Delivery Gate
 * **Load**: [references/language-and-grammar-audit.md](./references/language-and-grammar-audit.md), [references/ai-conference-craft-and-anti-patterns.md](./references/ai-conference-craft-and-anti-patterns.md), [references/vocabulary-and-appendices.md](./references/vocabulary-and-appendices.md)
 * **Run Automated Audit**:
-  - During active research/discussion (shows open `[TBD]`, `[NEEDS-REVISION]`, pending experiments, and style tips without failing):
+  - During active research/discussion (shows open `[TBD]`, `[CITE-NEEDED]`, `[NEEDS-REVISION]`, pending experiments, and style tips without failing):
     ```bash
-    python3 .agents/skills/icml-paper-writing/scripts/audit_icml_paper.py \
-      --workspace ./paper_workspace --tex ./latex --mode draft
+    python3 .agents/skills/cs-paper-writing/scripts/audit_paper.py \
+      --workspace ./paper_workspace --tex ./latex --venue ICML --mode draft
     ```
-  - Before final ICML submission (strict gate — exits non-zero on any unresolved `[TBD]`, `[NEEDS-REVISION]`, anonymization leak, missing Impact Statement, broken `\ref`, or >8 main-body pages):
+  - Before final submission (strict gate — exits non-zero on blockers):
     ```bash
-    python3 .agents/skills/icml-paper-writing/scripts/audit_icml_paper.py \
-      --workspace ./paper_workspace --tex ./latex --pdf ./latex/main.pdf --mode submission
+    python3 .agents/skills/cs-paper-writing/scripts/audit_paper.py \
+      --workspace ./paper_workspace --tex ./latex --pdf ./latex/main.pdf --venue ICML --mode submission
     ```
-* **Advisor Final Walkthrough**: Conduct a harsh simulated ICML review + Glasman-Deal 6-pass language audit in `07_review_and_submission_log.md`, verifying 100% numeric/notation consistency across Title, Abstract, Intro, Tables, Figures, and Appendices.
+* **Advisor Final Walkthrough**: Conduct a harsh simulated venue review + 7-pass language audit in `07_review_and_submission_log.md`, verifying 100% numeric/notation consistency across Title, Abstract, Intro, Tables, Figures, and Appendices.
 
 ---
 
 ## Reference Index (Load On Demand)
 
 * [Advisor Dialogue, Watchouts & Backtracking Protocol](./references/advisor-dialogue-and-revision-protocol.md)
-* [AI Conference Craft, Anti-Patterns & ICML Standards](./references/ai-conference-craft-and-anti-patterns.md)
-* [ICML Adaptation, Target Articles & Write-While-Experimenting Guide](./references/icml-adaptation-and-workflow.md)
+* [AI Conference Craft, Anti-Patterns & Venue Standards](./references/ai-conference-craft-and-anti-patterns.md)
+* [Venue Adaptation, Target Articles & Write-While-Experimenting Guide](./references/venue-adaptation-and-workflow.md)
 * [Unit 1: Introduction & Related Work (Model, Tenses, Signalling, Vocab)](./references/unit1-introduction-and-related-work.md)
 * [Unit 2: Methodology & Theory (Model, Passives, a/the, Adverbs, Vocab)](./references/unit2-methodology-and-theory.md)
 * [Unit 3: Experiments & Results (Model, Sequence, Frequency, Quantity, Causality, Vocab)](./references/unit3-experiments-and-results.md)

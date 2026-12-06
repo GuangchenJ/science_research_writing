@@ -1,6 +1,22 @@
-# ICML Adaptation, Target Articles & Write-While-Experimenting Guide
+# Venue Adaptation, Target Articles & Write-While-Experimenting Guide
 
-This manual bridges Hilary Glasman-Deal's *Science Research Writing* (2010) to the specific conventions, constraints, and iterative research cadence of an **ICML** machine learning paper.
+This manual bridges Hilary Glasman-Deal's *Science Research Writing* (2010) to top **CS / AI / ML conference venues** (**ICML, NeurIPS, ICLR, UAI, AAAI, CVPR, ACL**, or custom venues).
+
+---
+
+## 0. Quick-Reference Venue Profiles
+
+Always verify exact limits against the current year's official Call for Papers (`cfp`), as page caps and required statements can evolve year-to-year:
+
+| Venue | Main Body Limit | Layout | Double-Blind | Typical Required / Special Elements |
+| :--- | :---: | :---: | :---: | :--- |
+| **ICML** | **8 pages** | 2-column | Yes | Mandatory **Impact Statement** (unnumbered, excluded from 8 pp); LLM disclosure if substantial |
+| **NeurIPS** | **9 pages** | 1-column | Yes | Mandatory **NeurIPS Paper Checklist** (after References); Broader Impact / Limitations expected |
+| **ICLR** | **9–10 pages** | 1-column | Yes | OpenReview public discussion; Ethics & Reproducibility Statements encouraged (excluded from limit) |
+| **UAI** | **8 pages** | 2-column | Yes | Concise uncertainty/probabilistic rigor; check current year's reproducibility/broader impact guidance |
+| **AAAI** | **7 pages** | 2-column | Yes | Strict 7-page main body + Reproducibility Checklist; tight space discipline |
+| **CVPR / ICCV / ECCV** | **8 pages** | 2-column | Yes | Visual-first storytelling (strong Fig. 1 teaser & qualitative comparisons); supplementary zip |
+| **ACL / EMNLP** | **8 pages** (long) / **4 pages** (short) | 2-column | Yes | Mandatory **Limitations** section (excluded from 8 pp) + optional Ethics Statement |
 
 ---
 
@@ -61,9 +77,9 @@ For each target article, discuss and record:
 
 ---
 
-## 3. ICML 8-Page Budget Heuristics
+## 3. Page Budget Heuristics (Scale Proportionally to Your Venue Limit)
 
-ICML enforces a strict **8-page main body limit** (two-column format; **References**, **Impact Statement**, and **Appendices** do not count toward the 8 pages). Plan the page budget early in `00_paper_hub.md` so writing and experiments stay right-sized:
+Plan the page budget early in `00_paper_hub.md` so writing and experiments stay right-sized (shown below for an **8-page** venue like ICML/UAI/CVPR/ACL; for **9-page NeurIPS** or **10-page ICLR**, add ~0.5–1.0 pp to Method/Theory or Experiments):
 
 | Section | Empirical / Method Paper | Hybrid (Method + Theory) | Theory-First Paper |
 | :--- | :---: | :---: | :---: |
@@ -109,19 +125,17 @@ Glasman-Deal repeatedly warns against waiting for a "perfect" completed project 
 
 ---
 
-## 5. ICML Compliance & Submission Gate
+## 5. Venue Compliance & Submission Gate
 
-Check these non-negotiable ICML requirements in `07_review_and_submission_log.md` and via `scripts/audit_icml_paper.py --mode submission`:
+Check these non-negotiable venue requirements in `07_review_and_submission_log.md` and via `scripts/audit_paper.py --venue <VENUE> --mode submission`:
 
 1. **Double-Blind Anonymization**:
-   - Use the anonymous ICML style (`\usepackage{icml202X}`, NOT `[accepted]`).
-   - Strip author names, affiliations, emails, grant numbers, acknowledgements, and non-anonymous GitHub/HuggingFace/project URLs (use anonymous repositories or supplementary ZIPs instead).
+   - Use the anonymous style option (e.g., `\usepackage{icml202X}` NOT `[accepted]`, `\usepackage{neurips_202X}` NOT `[final]`, `\usepackage{iclr202X_conference}` NOT `\iclrfinalcopy`).
+   - Strip author names, affiliations, emails, grant numbers, acknowledgements, non-anonymous GitHub/HuggingFace/project URLs, local paths (`/home/<user>/`), and PDF `Author:` metadata.
    - Cite your own prior work in the **third person** ("Smith et al. (2024) proposed...") rather than "In our previous work (Smith et al., 2024)...".
-   - Check PDF metadata and code/appendix file paths for usernames (`/home/<user>/...`).
-2. **Page Limit & Structure**:
-   - Main text (Title through Conclusion, including all figures and tables in main body) must fit within **8 pages**.
-   - **Impact Statement** must be included (unnumbered section after Conclusion; does not count toward the 8-page limit).
-   - **References** and **Appendices** follow after Impact Statement / Conclusion per the current year's ICML style guide (verify exact ordering against the current year's official `icml202X.sty` author instructions!).
+2. **Page Limit & Venue-Specific Mandatory Sections**:
+   - Main body must fit within the venue's strict limit (e.g., **8 pp** ICML/UAI/CVPR/ACL, **9 pp** NeurIPS, **10 pp** ICLR, **7 pp** AAAI).
+   - Include venue-required statements/checklists (e.g., **Impact Statement** for ICML, **Paper Checklist** for NeurIPS, **Limitations** for ACL/EMNLP).
 3. **Empirical Rigor Expected by ICML Reviewers**:
    - Report uncertainty (mean ± std across multiple random seeds, confidence intervals, or statistical tests where applicable).
    - Compare against strong, fair, properly tuned baselines under matched compute/budget.
