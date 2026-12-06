@@ -1,0 +1,12 @@
+# Ignore reference PDFs (e.g., copyrighted textbooks) when pushing to Git
+*.pdf
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# OS / editor noise
+.DS_Store
+*.swp
+*~
