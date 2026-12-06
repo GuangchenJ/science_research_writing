@@ -2,7 +2,7 @@
 
 > **Rule**: Finalize **LAST**, strictly derived from verified results and locked claims. Load `references/unit5-abstract-and-title.md` before drafting prose.
 
-## 1. Candidate ICML Titles (Title Case)
+## 1. Candidate {{VENUE}} Titles (Title Case)
 Check each candidate for: (a) scope honesty, (b) zero ambiguous compound-noun stacks, (c) clear prepositions (`via`/`for`/`on` over ambiguous `with`/`in`), (d) neutral formal tone (no `A Study of...`, no modals, no hype words).
 
 1. **Descriptive**: `[Candidate 1]`
@@ -11,8 +11,8 @@ Check each candidate for: (a) scope honesty, (b) zero ambiguous compound-noun st
 - **Selected Title & Rationale**:
 
 ## 2. Abstract Move Plan (Target: Single Paragraph, 150–250 Words)
-- **Model Choice**: `[ ] Model 1 (Structured)  [ ] Model 2 (Compact)  [x] ICML Hybrid`
-- **Keywords for ICML Reviewer Matching**: `keyword1, keyword2, keyword3`
+- **Model Choice**: `[ ] Model 1 (Structured)  [ ] Model 2 (Compact)  [x] Conference Hybrid`
+- **Keywords for {{VENUE}} Reviewer Matching**: `keyword1, keyword2, keyword3`
 
 | Move | Tense Target | Agreed Content & Verified Numbers (`[TBD: EXP-XX]` until locked) |
 | :--- | :--- | :--- |

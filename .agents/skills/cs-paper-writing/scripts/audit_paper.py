@@ -55,6 +55,7 @@ REQUIRED_WORKSPACE_FILES = [
 
 SKIP_DIRS = {".git", "build", "out", "_minted", "__pycache__", "node_modules"}
 
+# Default main-body page limits (always verify against the current year's CFP)
 VENUE_DEFAULT_PAGES: dict[str, int] = {
     "icml": 8,
     "neurips": 9,
@@ -63,11 +64,27 @@ VENUE_DEFAULT_PAGES: dict[str, int] = {
     "aaai": 7,
     "cvpr": 8,
     "iccv": 8,
-    "eccv": 14,
+    "eccv": 14,  # LNCS format; verify against current CFP
     "acl": 8,
     "emnlp": 8,
     "generic": 8,
 }
+
+
+def detect_venue_from_workspace(ws: Path) -> str | None:
+    """Read Target Venue from 00_paper_hub.md if present."""
+    hub = ws / "00_paper_hub.md"
+    if not hub.is_file():
+        return None
+    text = hub.read_text(encoding="utf-8", errors="replace")
+    m = re.search(r"\*\*Target Venue\*\*:\s*`([^`]+)`", text)
+    if not m:
+        return None
+    raw = m.group(1).strip()
+    token = raw.split()[0] if raw else ""
+    if token and "{{" not in token:
+        return token
+    return None
 
 
 def parse_args() -> argparse.Namespace:
@@ -80,8 +97,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--venue",
         type=str,
-        default="generic",
-        help="Target venue profile (ICML, NeurIPS, ICLR, UAI, AAAI, CVPR, ACL, or generic).",
+        default=None,
+        help="Target venue profile (ICML, NeurIPS, ICLR, UAI, AAAI, CVPR, ACL, or generic). Auto-detected from 00_paper_hub.md if omitted.",
     )
     parser.add_argument(
         "--page-limit",
@@ -345,6 +362,7 @@ def audit_latex(tex_path: Path, venue: str, mode: str, findings: list[Finding]) 
         rel = str(tf.relative_to(base_dir))
         raw_lines = tf.read_text(encoding="utf-8", errors="replace").splitlines()
         in_verbatim = False
+        in_math_env = False
         prev_started_contrast = False
 
         for idx, raw_line in enumerate(raw_lines, 1):
@@ -372,6 +390,12 @@ def audit_latex(tex_path: Path, venue: str, mode: str, findings: list[Finding]) 
                 in_verbatim = False
                 continue
             if in_verbatim:
+                continue
+
+            if re.search(r"\\begin\{(equation|align|gather|multline|eqnarray)\*?\}|\\\[", line):
+                in_math_env = True
+            if re.search(r"\\end\{(equation|align|gather|multline|eqnarray)\*?\}|\\\]", line):
+                in_math_env = False
                 continue
 
             # Structural checks
@@ -457,14 +481,16 @@ def audit_latex(tex_path: Path, venue: str, mode: str, findings: list[Finding]) 
                     )
                 )
 
-            # Skip preamble / pure command lines for prose-style checks
-            if line.lstrip().startswith(("\\documentclass", "\\usepackage", "\\newcommand", "\\renewcommand", "\\Declare")):
+            # Skip preamble / pure command lines / display math for prose-style checks
+            if in_math_env or line.lstrip().startswith(("\\documentclass", "\\usepackage", "\\newcommand", "\\renewcommand", "\\Declare")):
                 continue
 
             prose = strip_inline_math_and_cmds(line)
 
             # Glasman-Deal style checks (WARNING)
-            if "!" in prose and not re.search(r"\\(resizebox|scalebox|textbf|!)", raw_line):
+            # Strip mathematical factorials like n!, (k-1)!, 0! before checking prose '!'
+            prose_no_fact = re.sub(r"(?:\b[A-Za-z0-9]+|[)\]}])!", " ", prose)
+            if "!" in prose_no_fact and not re.search(r"\\(resizebox|scalebox|textbf|!)", raw_line):
                 findings.append(
                     Finding(
                         "WARNING",
@@ -708,7 +734,14 @@ def audit_pdf(pdf_path: Path, venue: str, page_limit: int, mode: str, findings: 
     boundary_page: int | None = None
     boundary_label = ""
     preceding_chars = 0
-    boundary_re = re.compile(r"(?:^|\n)\s*(?:Impact\s+Statement|References)\s*(?:\n|$)")
+    boundary_re = re.compile(
+        r"(?:^|\n)\s*(?:\d+\.?\s+)?"
+        r"(?:References|Impact\s+Statement|Broader\s+Impact(?:\s+Statement)?|"
+        r"(?:NeurIPS\s+)?Paper\s+Checklist|Limitations|Ethics\s+Statement|"
+        r"Ethical\s+Considerations|Reproducibility\s+Statement|"
+        r"Acknowledg(?:e)?ments?|Appendix(?:\s+[A-Z])?)\s*(?:\n|$)",
+        re.IGNORECASE,
+    )
 
     for p in range(1, total_pages + 1):
         res = subprocess.run(
@@ -781,19 +814,34 @@ def main() -> int:
         print("Provide at least one of --workspace, --tex, or --pdf.", file=sys.stderr)
         return 2
 
+    findings: list[Finding] = []
+    ws_venue = detect_venue_from_workspace(args.workspace) if args.workspace else None
+    if args.venue is None:
+        venue = ws_venue or "generic"
+    else:
+        venue = args.venue
+        if ws_venue and ws_venue.lower() != venue.lower():
+            findings.append(
+                Finding(
+                    "WARNING",
+                    "venue-mismatch",
+                    "00_paper_hub.md",
+                    f"CLI --venue '{venue}' differs from workspace Target Venue '{ws_venue}' in 00_paper_hub.md.",
+                )
+            )
+
     page_limit = (
         args.page_limit
         if args.page_limit is not None
-        else VENUE_DEFAULT_PAGES.get(args.venue.lower(), 8)
+        else VENUE_DEFAULT_PAGES.get(venue.lower(), 8)
     )
 
-    findings: list[Finding] = []
     if args.workspace:
         audit_workspace(args.workspace, args.mode, findings)
     if args.tex:
-        audit_latex(args.tex, args.venue, args.mode, findings)
+        audit_latex(args.tex, venue, args.mode, findings)
     if args.pdf:
-        audit_pdf(args.pdf, args.venue, page_limit, args.mode, findings)
+        audit_pdf(args.pdf, venue, page_limit, args.mode, findings)
 
     blockers = [f for f in findings if f.severity == "BLOCKER"]
     warnings = [f for f in findings if f.severity == "WARNING"]
@@ -801,7 +849,7 @@ def main() -> int:
 
     if args.json:
         payload = {
-            "venue": args.venue,
+            "venue": venue,
             "page_limit": page_limit,
             "mode": args.mode,
             "summary": {
@@ -814,7 +862,7 @@ def main() -> int:
         }
         print(json.dumps(payload, indent=2))
     else:
-        print(f"=== CS/AI Paper Audit Report (venue: {args.venue}, limit: {page_limit}p, mode: {args.mode}) ===")
+        print(f"=== CS/AI Paper Audit Report (venue: {venue}, limit: {page_limit}p, mode: {args.mode}) ===")
         print(f"Summary: {len(blockers)} blocker(s), {len(warnings)} warning(s), {len(infos)} info item(s)\n")
         for group_name, group in (("BLOCKERS", blockers), ("WARNINGS", warnings), ("INFO", infos)):
             if not group:
@@ -826,7 +874,7 @@ def main() -> int:
 
         if args.mode == "submission":
             if blockers:
-                print(f"RESULT: FAIL — Resolve all BLOCKER items before {args.venue} submission.")
+                print(f"RESULT: FAIL — Resolve all BLOCKER items before {venue} submission.")
             else:
                 print("RESULT: PASS — No submission blockers detected (review WARNINGs manually).")
         else:

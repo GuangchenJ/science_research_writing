@@ -89,7 +89,7 @@ Storyline / Positioning Pivot (02_storyline_and_claims.md)
    - Whenever our discussion already makes the updated view clear, **edit all affected earlier `.md` files directly** so the workspace stays clean and contradiction-free — then briefly summarize in 1–2 lines which earlier files you updated. Do **not** force the author to manually revisit old stages or approve routine housekeeping syncs.
 3. **Discuss First Only on Strategic Forks**:
    - If a new finding creates a genuine *strategic choice* we haven't decided yet (e.g., *Option A: narrow `CLM-01` to regime X; Option B: run diagnostic `EXP-05`; Option C: pivot contribution toward efficiency*), pause and discuss options first — then immediately propagate whichever choice we agree on across all affected `.md` files.
-   - Use `[NEEDS-REVISION: <reason>]` only as an optional bookmark if the author explicitly prefers to postpone rethinking a downstream section until later (`scripts/audit_icml_paper.py` will keep track of it so nothing is forgotten before submission).
+   - Use `[NEEDS-REVISION: <reason>]` only as an optional bookmark if the author explicitly prefers to postpone rethinking a downstream section until later (`scripts/audit_paper.py` will keep track of it so nothing is forgotten before submission).
 4. **Keep a Lightweight Change Trail**:
    - For meaningful direction/claim/method changes, add a one-line row to `05_watchouts_and_revisions.md` (**Date | Trigger | Old View → New View | Updated Files**) so future sessions remember *why* we changed course.
 

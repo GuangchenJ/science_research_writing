@@ -27,7 +27,7 @@
 
 ## 3. Section-Specific Watchouts ("Do Not Forget / Traps to Avoid")
 - *(e.g., Ensure every baseline in Table 1 is properly cited and positioned here)*
-- *(e.g., Cite our own prior papers strictly in the third person for ICML double-blind anonymity)*
+- *(e.g., Cite our own prior papers strictly in the third person for {{VENUE}} double-blind anonymity)*
 
 ## 4. Revision Notes & Superseded Decisions
 - *(Record when literature taxonomy changed or newly discovered concurrent works were integrated)*

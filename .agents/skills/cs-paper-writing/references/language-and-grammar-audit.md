@@ -1,6 +1,6 @@
 # Language & Grammar Copy-Editing Audit Playbook (Stage 6)
 
-Use this playbook during **Stage 6 (Pre-Submission Polish)** alongside `scripts/audit_icml_paper.py`. It consolidates every "invisible/hidden error" highlighted across Units 1–5 of Glasman-Deal (2010) — errors that remain **grammatically valid** (so standard spellcheckers miss them) yet silently distort scientific meaning.
+Use this playbook during **Mode 6 (Pre-Submission Polish)** alongside `scripts/audit_paper.py`. It consolidates every "invisible/hidden error" highlighted across Units 1–5 of Glasman-Deal (2010) — errors that remain **grammatically valid** (so standard spellcheckers miss them) yet silently distort scientific meaning.
 
 ---
 

@@ -16,7 +16,8 @@
 1. **Forward Direction 1**: *[Pair with verified strength]* → *Exciting community opportunity (`future work should/will`)*:
 2. **Forward Direction 2** *(optional)*: *[Pair with verified strength]* → *Exciting community opportunity*:
 
-## 3. ICML Mandatory Impact Statement (Unnumbered Section, Excluded from 8-Page Limit)
+## 3. Venue-Specific Statement / Checklist ({{VENUE}} {{YEAR}} — If Required by CFP)
+*(e.g., Impact Statement for ICML, Paper Checklist for NeurIPS, Limitations/Ethics for ACL/ICLR — omit if not required by {{VENUE}}.)*
 - **Realistic Positive Impacts**:
 - **Realistic Risks / Dual-Use / Fairness / Privacy / Compute Concerns (if any)**:
 - **Mitigations or Honest Foundational-Work Scope Statement**:
@@ -34,4 +35,4 @@
 - [ ] Echoes key terminology from Introduction cleanly; zero new unseen data or unforeshadowed limitations
 - [ ] Modal audit passed (`must`, `cannot` vs. `may not`, `must not`, `was able to` vs. `could`)
 - [ ] Measured positive achievement vocabulary (zero `!`; `!`-substitutes used sparingly and honestly)
-- [ ] Mandatory ICML **Impact Statement** included and appropriately scoped
+- [ ] Venue-required statement / checklist for {{VENUE}} included and appropriately scoped (if applicable)

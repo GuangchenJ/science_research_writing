@@ -9,18 +9,18 @@
 - **Paper Archetype**: `[ ] Empirical / Method  [ ] Hybrid (Method + Theory)  [ ] Theory-First  [ ] Empirical Analysis`
 - **LaTeX Source Path**: `../latex/` *(optional — only needed once ready to draft `.tex`)*
 - **Code / Experiment Repo Path**: `../` *(update if different)*
-- **Current Focus Mode**: `Mode 0 — Target ICML Calibration & Initial Brainstorming`
+- **Current Focus Mode**: `Mode 0 — Target Venue ({{VENUE}}) Calibration & Initial Brainstorming`
 
 ## 2. Living Documents Progress Tracker
 | Working Area | Living Document(s) | Status | Notes |
 | :--- | :--- | :--- | :--- |
-| **Target Calibration** | `01_target_articles.md` | `not_started` | 3–4 recent ICML papers |
+| **Target Calibration** | `01_target_articles.md` | `not_started` | 3–4 recent {{VENUE}} papers |
 | **Storyline & Claims** | `02_storyline_and_claims.md` | `not_started` | Core gap + Claim–Evidence Contract |
 | **Experiment Plan & Logs** | `03_experiment_ledger.md` | `not_started` | Synced iteratively as runs complete |
 | **Method & Theory Spec** | `04_method_and_theory_spec.md` | `not_started` | Notation + design justifications |
 | **Watchouts & Revisions** | `05_watchouts_and_revisions.md` | `active` | Traps, foreshadowing & backtrack log |
 | **Whole-Paper Framework** | `06_paper_outline/00_master_outline.md` + section outlines | `not_started` | Evolving skeleton (outline before prose!) |
-| **Review & Delivery Gate** | `07_review_and_submission_log.md` | `not_started` | Mock review, 6-pass audit & submission gate |
+| **Review & Delivery Gate** | `07_review_and_submission_log.md` | `not_started` | Mock review, 7-pass audit & submission gate |
 
 ## 3. Main Body Page Budget Tracker (Target ≤ {{PAGE_LIMIT}}.0 Pages)
 | Section | Target Pages | Current Est. | Linked Outline |

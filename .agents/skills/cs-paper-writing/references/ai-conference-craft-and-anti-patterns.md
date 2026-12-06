@@ -70,7 +70,7 @@ Watch out for these four failure modes during advising discussions and record pa
 LLMs frequently hallucinate paper titles, authors, venues, years, or arXiv IDs.
 - **NEVER fabricate a `\cite{...}` key or BibTeX entry from memory.**
 - Every citation added to `paper_workspace/` or `.tex` must come from: (a) the user's verified `.bib` file, or (b) a live lookup (arXiv, Semantic Scholar, CrossRef, DBLP, or official proceedings) verified for exact title, authors, year, and venue.
-- If a citation is still needed during discussion or outlining, insert `[CITE-NEEDED: topic or author hint]` — tracked automatically by `scripts/audit_icml_paper.py` and blocked in `--mode submission`!
+- If a citation is still needed during discussion or outlining, insert `[CITE-NEEDED: topic or author hint]` — tracked automatically by `scripts/audit_paper.py` and blocked in `--mode submission`!
 
 ### ICML LLM / Generative AI Usage Policy
 - **100% Human Accountability**: Authors bear full responsibility for every word, equation, proof, result, and citation in the manuscript — hallucinated references or unverified AI errors carry severe ethical penalties.

@@ -3,7 +3,7 @@
 > **Golden Rule**: Every claim in this document must map to verifiable evidence (`EXP-XX` in `03_experiment_ledger.md` or `THM-XX` in `04_method_and_theory_spec.md`). Whenever experiments contradict or weaken a claim, discuss and update **both** this file and the affected section blueprints.
 
 ## 1. Compelling Story & Elevator Pitch (Discuss & Refine Iteratively)
-- **Target Problem & Stakes**: *(What problem are we solving, and why does it matter deeply to ICML right now?)*
+- **Target Problem & Stakes**: *(What problem are we solving, and why does it matter deeply to {{VENUE}} right now?)*
 - **Core Bottleneck in Prior Work**: *(Why do existing paradigms hit a wall — conceptually, mathematically, or empirically?)*
 - **The "Aha!" Insight (Our Story Hook)**: *(What non-obvious, memorable idea makes a reader smile and think "that's clever"?)*
 - **Headline Payoff**: *(Strong verified gain/bound — keep `[TBD: EXP-XX]` until confirmed!)*
@@ -25,7 +25,7 @@ Status values: `hypothesis` | `partially_supported` | `verified` | `revised` | `
 3. **Contribution 3** *(maps to CLM-XX)*:
 
 ## 4. Anticipated Reviewer Objections & Planned Defenses
-| Likely ICML Reviewer Critique | Our Concrete Defense (Experiment / Proof / Framing) | Linked ID |
+| Likely {{VENUE}} Reviewer Critique | Our Concrete Defense (Experiment / Proof / Framing) | Linked ID |
 | :--- | :--- | :--- |
 | *"Why not simpler baseline X?"* | | `EXP-XX` |
 | *"Does this scale / hold under matched compute?"* | | `EXP-XX` |

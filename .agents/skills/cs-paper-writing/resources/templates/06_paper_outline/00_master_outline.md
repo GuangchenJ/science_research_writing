@@ -1,6 +1,6 @@
 # Master Paper Framework & Narrative Arc (`00_master_outline.md`)
 
-> **Role**: Bird's-eye skeleton of the entire ICML paper. Evolve this file continuously through advisor discussions *before* drafting LaTeX prose. If you read this document from top to bottom, the whole paper's logic should click seamlessly.
+> **Role**: Bird's-eye skeleton of the entire {{VENUE}} paper. Evolve this file continuously through advisor discussions *before* drafting LaTeX prose. If you read this document from top to bottom, the whole paper's logic should click seamlessly.
 
 ---
 
@@ -23,7 +23,7 @@
 | **3** | **Preliminaries & Method** | Wall-before-bricks formulation + justified design + theory | `CLM-02`, `CLM-03`, `THM-01` | **Fig. 2** (Overview), **Alg. 1** | 2.50 | `method.md` |
 | **4** | **Experiments** | Answer `RQ1`–`RQk` with evaluated results & ablations | `CLM-01`..`CLM-04`, `EXP-01`..`EXP-04` | **Table 1**, **Table 2**, **Fig. 3**, **Fig. 4** | 2.75 | `experiments.md` |
 | **5** | **Discussion, Limitations & Conclusion** | Echo Intro → map to field → honest limits → future work | Synthesizes all | — | 0.75 | `discussion_conclusion.md` |
-| — | **Impact Statement** *(excluded from 8 pp)* | Concise, truthful broader/societal impact | ICML policy | — | ~0.25 | `discussion_conclusion.md` |
+| — | **Venue-Required Statement / Checklist** *(excluded from {{PAGE_LIMIT}} pp if applicable)* | Broader impact / ethics / checklist per {{VENUE}} CFP | {{VENUE}} policy | — | ~0.25 | `discussion_conclusion.md` |
 | **App.** | **Appendices A–D** *(excluded from 8 pp)* | Full proofs, hyperparameters, extended benchmarks, extra plots | Reproducibility | Proofs, App. Tables/Figs | — | *(Tracked per section)* |
 
 ---

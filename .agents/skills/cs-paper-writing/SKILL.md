@@ -99,7 +99,7 @@ Initialized safely (idempotent, never overwrites existing notes without `--force
 | `05_watchouts_and_revisions.md` | **Advisor Watchouts** (global traps, overclaim guards, foreshadowing list) + **Backtrack & Revision Log** (old vs. new decisions + cascaded files) + **Open Debates** |
 | `06_paper_outline/00_master_outline.md` | Whole-paper skeleton: section arc, figure/table map, cross-section narrative links, page budget |
 | `06_paper_outline/*.md` | Move-by-move section frameworks (`abstract_title`, `introduction`, `related_work`, `method`, `experiments`, `discussion_conclusion`), each with its own **Watchouts** and **Revision Notes** |
-| `07_review_and_submission_log.md` | Mock ICML reviewer critiques, Glasman-Deal 6-pass language audit, and final ICML submission checklist |
+| `07_review_and_submission_log.md` | Mock venue reviewer critiques, 7-pass language & craft audit, and final submission checklist |
 
 ---
 
