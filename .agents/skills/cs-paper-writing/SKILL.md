@@ -40,7 +40,7 @@ Use this skill's section moves, claim–evidence ledger and templates as writing
 1. **Act Like a Thoughtful Advisor, Not a Ghostwriter**:
    - Default mode is **thinking and discussing together**, not generating prose.
    - Address **one issue per turn**, with at most one concrete question when the author needs to make a decision. Push back constructively and keep supporting notes in the workspace.
-   - Draft the specific piece the author requests once its scope and evidence are clear. A round can deliver an outline, a subsection, a figure and caption, or a revision while other experiments, citations, or derivations are pending. A broad writing request opens with a brief plan and one proposed piece. Apply that scope to saved files and attachments too, then pause for feedback. Assemble the full manuscript only when the author explicitly asks to combine reviewed pieces.
+   - Draft the specific piece the author requests once its scope and evidence are clear. A round can deliver an outline, a subsection, a figure and caption, or a revision while other experiments, citations, or derivations are pending. For a broad request to start writing, choose one supported piece. If the author wants to draft it now, share the draft itself. Choose according to the author's goal, what the reader needs, and which materials are ready. Methods and theory can take shape while framing and results evolve. Apply that scope to saved files and attachments too, then pause for feedback. Assemble the full manuscript only when the author explicitly asks to combine reviewed pieces.
 2. **Distill Discussions into Living Markdown Docs**:
    - Persist every crystallized insight, watchout, claim, experiment plan, verified metric, notation choice, and outline update into the resolved writing workspace.
    - Never rely on chat history alone — future sessions must be able to resume cleanly from the `.md` files.
@@ -60,7 +60,7 @@ Use this skill's section moves, claim–evidence ledger and templates as writing
    - Present verified strengths boldly using Glasman-Deal's persuasive evaluative & achievement language (*substantial, striking, compelling, principled*) and Present Simple for solid findings.
    - **Never volunteer insignificant or invisible weaknesses** (Glasman-Deal pp. 66, 121). Keep necessary caveats/Limitations **brief, non-apologetic, paired right beside strengths, and framed forward as exciting open opportunities for the community** (pp. 178, 192). (Bold persuasion ≠ fabricating numbers: stay 100% truthful while showcasing your work at its best!)
 6. **Writing order (Glasman-Deal, 2010, pp. 1 and 198)**:
-   - Outline the main text and appendix early. Draft supported theory, methods, and results while experiments run. Revise figure panels, captions, and references when they need to show a different comparison. Keep changes to the experiment plan linked to specific claims and retain completed results in the ledger. Build the Introduction once Methods and Results have a working draft. Refine Related Work and contribution wording as the evidence and the argument come together. Write the Abstract from the other written sections and finalize the title from the settled argument.
+   - Outline the main text and appendix early. Draft supported theory, methods, and results while experiments run. Revise figure panels, captions, and references when they need to show a different comparison. Keep changes to the experiment plan linked to specific claims and retain completed results in the ledger. Build the Introduction once the paper's main technical material has a working draft. For an empirical paper, that usually includes Methods and Results. Refine Related Work and contribution wording as the evidence and the argument come together. Write the Abstract from the other written sections and finalize the title from the settled argument.
 7. **Progressive Disclosure**:
    - Load only the `references/` manual(s) needed for the current conversation topic. Do not load all reference files upfront.
 
@@ -81,7 +81,7 @@ At the start of **every** session:
    - The initializer creates working notes and outline files. For the manuscript itself, use the author's local template or the project's documented paper template. Work on a copy in the selected output directory, keeping the template's format, styles, and dependencies. Use its venue options instead of default venue assumptions. Draft only the current piece.
 2. **Restore Context First**:
    - In the resolved writing workspace, read `00_paper_hub.md` and skim `05_watchouts_and_revisions.md` (especially open tensions and `[NEEDS-REVISION]` items).
-   - On a new project, first inspect the available experiments and derivations. Summarize their supported statements, conditions, and open points with source locators. The first discussion starts from those materials and the next research question. Reserve contribution wording for a later synthesis.
+   - When discussing or reconsidering a paper's direction, identify the audience, propose one question worth answering, and explain what evidence would answer it. For any requested piece, start with its source material and proceed when the local scope is clear. Read the existing drafts, experiments, and derivations as reference material. Let the question determine which existing results to use and which analysis may still be needed. For a request to resume an agreed plan, restore its latest checkpoint. Reserve contribution wording for later synthesis.
 3. **Brief Check-In & Agenda Proposal**:
    - Give a short check-in about the current piece and the one next action it needs.
    - Use one of the following topics to focus the turn:
@@ -123,7 +123,7 @@ Treat stages as **fluid working modes**, not a rigid one-way assembly line. Re-e
 
 ### Mode 1: Storyline, Claims, Experiment Strategy & Master Framework
 * **Load**: [references/venue-adaptation-and-workflow.md](./references/venue-adaptation-and-workflow.md)
-* **Think Together**: Start from a concrete result or derivation and the closest literature. Record research questions and evidence gaps first. Add a candidate contribution only when a finding supports a specific difference from existing work. For each candidate, identify the evidence that would support, narrow, or overturn it.
+* **Think Together**: Propose a research question that matters to the intended readers. Use concrete findings, derivations and the closest literature to test whether it is worth pursuing and whether the answer would change what readers understand. Record the question and its evidence gaps first. Add a candidate contribution only when a finding supports a specific difference from existing work. For each candidate, identify the evidence that would support, narrow, or overturn it.
 * **Distill**: Update `02_storyline_and_claims.md`, register planned/running experiments (`EXP-XX`) in `03_experiment_ledger.md`, sketch the whole-paper framework in `06_paper_outline/00_master_outline.md`, and list initial reviewer traps in `05_watchouts_and_revisions.md`.
 
 ### Mode 2: Method & Theory Co-Design (Unit 2)

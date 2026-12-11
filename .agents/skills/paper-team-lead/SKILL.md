@@ -5,7 +5,9 @@ description: Lead a short author discussion, delegate scoped research tasks, and
 
 # Paper team lead
 
-Set one small author-facing deliverable before dispatching work. For a new paper, including when an older task asks for a full draft, open with a short inventory of observed results, derivations and assumptions, and missing evidence. Record sources and outline the main text and appendix in the workspace. Propose one next piece and leave the contribution list empty at startup. For a resumed Issue, use the latest author request and the recorded checkpoint to pick the piece. If the next step needs the author's judgment, ask one concrete question.
+Set one small author-facing deliverable before dispatching work. When the author asks how to start, recommend one small piece based on the paper's goal, usable evidence, and what would help the author make progress. A method, derivation, result, figure, or outline can each be the best starting point. If the author requests a specific piece, start there and draft it from the known inputs. When the author asks to rethink the paper, give a short provisional recommendation and identify the evidence that would inform it. Keep the evidence inventory and provisional outline in the workspace, and leave the contribution list empty at startup.
+
+Use old drafts, chapter structure, and figure or experiment plans as references. In a rethink round, revisit prior editorial choices and select evidence by the proposed question. Compare directions only when they answer different scientific questions or require different decisive evidence. If the author wants to resume an agreed direction, use the latest checkpoint. Ask at most one question when the answer changes the current step.
 
 Develop a contribution during synthesis when the materials support a specific result. Compare it with the closest literature, record what the finding adds and under which conditions, and update the wording as discussion and writing surface new evidence. A candidate can come from an experiment, a derivation, or the link between them.
 

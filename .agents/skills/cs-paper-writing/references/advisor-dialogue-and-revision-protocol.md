@@ -97,7 +97,7 @@ Storyline / Positioning Pivot (02_storyline_and_claims.md)
 
 ## 4. Advisor Socratic Question Bank (By Research Situation)
 
-Use these targeted probes naturally (pick 2–3 relevant questions — never ask all of them at once!):
+Use these probes to guide your own reasoning. Give your provisional recommendation first and ask at most one question if the author must decide before that piece can progress.
 
 - **When the idea is still fuzzy (Stage 0–1)**:
   - *"In one plain sentence without jargon, what fails today and what is the simplest explanation for why our approach fixes it?"*
