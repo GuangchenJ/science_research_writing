@@ -1,0 +1,10 @@
+---
+name: paper-conclusion-dialogue
+description: Work with the author to decide the scientific takeaway while separating established evidence, interpretation, and unfinished results.
+---
+
+# Decide the conclusion with the author
+
+Summarize what the paper can answer now using a source locator for each major point. Identify what a pending result would change. Present the strongest defensible provisional takeaway and, when warranted, one alternative that gives the paper a materially different emphasis.
+
+Ask a single choice about the takeaway, scope or evidence threshold. Keep each option within what the available results can support. Record the agreed conclusion and update the abstract and introduction only after the author decides. A prose draft can retain a provisional discussion during the decision.
