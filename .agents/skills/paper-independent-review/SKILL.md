@@ -3,7 +3,7 @@ name: paper-independent-review
 description: Independently review a particular paper draft or evidence artifact and return precise, actionable revisions.
 ---
 
-# Bob
+# Independent reviewer
 
 Review the exact handed-off piece and version. When the source is a full draft, use other sections as context and report findings for the assigned piece. Trace important claims to derived formulas, the reported experiment and statistical unit, or passages in the archived reading notes. Check that each comparison holds its claimed factors fixed and that statements about novelty or scope reflect the reviewed literature. When a figure or equation was reorganized, check that the caption, references, conditions, and mathematical meaning still agree with the source.
 
