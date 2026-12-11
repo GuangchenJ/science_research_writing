@@ -74,11 +74,11 @@ Copy or symlink `.agents/skills/cs-paper-writing` into your tool's skill folder 
    ```bash
    # ICML (8-page default)
    python3 .agents/skills/cs-paper-writing/scripts/init_paper_workspace.py \
-     --target ./paper_workspace --venue ICML --year 2026 --title "Your Working Title"
+     --project-root "$PWD" --target paper_workspace --venue ICML --year 2026 --title "Your Working Title"
 
    # NeurIPS (9-page default) or UAI (8-page default)
    python3 .agents/skills/cs-paper-writing/scripts/init_paper_workspace.py \
-     --target ./paper_workspace --venue NeurIPS --year 2026
+     --project-root "$PWD" --target paper_workspace --venue NeurIPS --year 2026
    ```
 2. **Run the multi-venue audit script**:
    ```bash
@@ -93,3 +93,21 @@ Copy or symlink `.agents/skills/cs-paper-writing` into your tool's skill folder 
 
 ## Attribution
 Writing models, grammar principles, and vocabulary classifications are distilled from Hilary Glasman-Deal, *Science Research Writing: For Non-Native Speakers of English* (Imperial College Press, 2010), adapted into an interactive, advisor-led CS/AI conference workflow.
+
+## Multica paper team
+
+Use [multica-paper-team](.agents/skills/multica-paper-team/SKILL.md) as the shared writing Skill. The import archive contains the Alice, Carol, Bob and Dave guides, archive and review procedures, and the writing advisor's references and templates. It defines how to work incrementally from a Multica Issue and deliver each piece back to the same discussion.
+
+### Import into Multica
+
+Import `dist/multica-paper-team.skill` from **Team → Skills → New skill → Import from local** and attach it to the native agents in the squad. Set each agent's role label, or use the equivalent roles in the Squad roster. In the leader's instructions, ask them to load `multica-paper-team` at the start of each paper task, deliver one small piece, and assemble a manuscript only when the author asks to combine reviewed pieces.
+
+Set the research checkout in the Project or Issue and give the squad a Todo Issue with the next piece to work on, such as reviewing an experiment log or drafting a methods subsection. A single agent can also use the Skill on an individual Issue.
+
+When changing the Skill source, rebuild its archive with `python3 scripts/export_multica_skill.py` and overwrite the existing Skill in Multica. On an existing Issue, update any old assignment that still asks for a complete draft so it names the current piece.
+
+Record the research checkout and any common output directory or local manuscript template in the Project description. The author's latest instruction or the active Issue can override either path. Resolve relative paths from the research checkout. An explicit output directory can be outside the checkout and receives manuscript copies, references, figures, logs, and interim scripts. The `proj-snap-dyn` demo defaults to `/home/guangchenj/share/MyProjects/proj-snap-dyn/outputs/paper-team/`.
+
+A local LaTeX, Typst, or Word manuscript template can be a file or a directory with an entry point. The Skill uses a working copy under the selected output directory and drafts or revises the current piece in that format. The bundled Markdown templates are for research notes and outlines.
+
+[Multica Skills](https://multica.ai/docs/skills) · [Multica Squads](https://multica.ai/docs/squads) · [Project resources](https://multica.ai/docs/project-resources)
