@@ -96,17 +96,17 @@ Writing models, grammar principles, and vocabulary classifications are distilled
 
 ## Multica paper team
 
-Use [multica-paper-team](.agents/skills/multica-paper-team/SKILL.md) as the shared writing Skill. The import archive contains the Alice, Carol, Bob and Dave guides, archive and review procedures, and the writing advisor's references and templates. It defines how to work incrementally from a Multica Issue and deliver each piece back to the same discussion.
+Use [multica-paper-team](.agents/skills/multica-paper-team/SKILL.md) as the shared writing Skill. The import archive contains guides for the lead, researcher, independent reviewer, and operations assistant, plus the writing advisor's references and templates. Use the same Skill across projects and squads. It defines how to work incrementally from a Multica Issue and deliver each piece back to the same discussion.
 
-### Import into Multica
+### Import into Multica Cloud
 
-Import `dist/multica-paper-team.skill` from **Team → Skills → New skill → Import from local** and attach it to the native agents in the squad. Set each agent's role label, or use the equivalent roles in the Squad roster. In the leader's instructions, ask them to load `multica-paper-team` at the start of each paper task, deliver one small piece, and assemble a manuscript only when the author asks to combine reviewed pieces.
+In your existing Multica Cloud workspace, import `dist/multica-paper-team.skill` from **Team → Skills → New skill → Import from local** and attach it to the native agents in the squad. Set each agent's role label, or use the equivalent roles in the Squad roster. In the leader's instructions, ask them to load `multica-paper-team` at the start of each paper task, deliver one small piece, and assemble a manuscript only when the author asks to combine reviewed pieces.
 
-Set the research checkout in the Project or Issue and give the squad a Todo Issue with the next piece to work on, such as reviewing an experiment log or drafting a methods subsection. A single agent can also use the Skill on an individual Issue.
+Set the research checkout in the Project or Issue and select a runtime connected to the same cloud workspace with access to that checkout, the selected output directory, and any manuscript template. Give the squad a Todo Issue with the next piece to work on, such as reviewing an experiment log or drafting a methods subsection. A single agent can also use the Skill on an individual Issue. See [reusable Multica setup](MULTICA_SETUP.md) for the steps and [proj-snap-dyn example](examples/proj-snap-dyn.md) for sample Project and Issue settings.
 
-When changing the Skill source, rebuild its archive with `python3 scripts/export_multica_skill.py` and overwrite the existing Skill in Multica. On an existing Issue, update any old assignment that still asks for a complete draft so it names the current piece.
+When changing the Skill source, rebuild its archive with `python3 scripts/export_multica_skill.py` and explicitly re-import it into the workspace. Files installed into a project checkout are discovered by the tools configured for that checkout. On an existing Issue, update any old assignment that still asks for a complete draft so it names the current piece.
 
-Record the research checkout and any common output directory or local manuscript template in the Project description. The author's latest instruction or the active Issue can override either path. Resolve relative paths from the research checkout. An explicit output directory can be outside the checkout and receives manuscript copies, references, figures, logs, and interim scripts. The `proj-snap-dyn` demo defaults to `/home/guangchenj/share/MyProjects/proj-snap-dyn/outputs/paper-team/`.
+Record the research checkout and any common output directory or local manuscript template in the Project description. The author's latest instruction or the active Issue can override either path. Resolve relative paths from the research checkout. An explicit output directory can be outside the checkout and receives manuscript copies, references, figures, logs, and interim scripts.
 
 A local LaTeX, Typst, or Word manuscript template can be a file or a directory with an entry point. The Skill uses a working copy under the selected output directory and drafts or revises the current piece in that format. The bundled Markdown templates are for research notes and outlines.
 

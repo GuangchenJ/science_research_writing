@@ -1,99 +1,83 @@
-# 让 OpenCode 配好并启动 Multica 论文小队
+# 在 Multica 配置可复用的论文小队
 
-按这份操作单在本机 Multica 配置 `proj-snap-dyn` 的论文小队并启动第一轮任务。使用 `science_research_writing` 提供的原生 Skill，执行工具选 OpenCode。由你调用 CLI 完成配置、派工和反馈跟进；作者在 Multica 查看记录和当轮交付。每轮只做作者指定的一小块，例如大纲、一个小节、一张图与图注，或一项修订。需要作者登录、决定论文方向或补全文时，在 OpenCode 会话里说明具体需要什么，收到答复后代为转交到原 Issue。
+导入一次 `multica-paper-team`，就可以在同一个工作区把它挂到不同项目的小队和 Agent。Skill 提供论文协作方法。研究材料、输出目录、模板和每轮任务从当前 Project 或 Issue 取得。先盘点证据、拟正文和附录框架，然后一次打磨一小块。作者要求合并已审阅的内容时再组装整稿。
 
-## 1. 核对本机实例和运行时
+## 1. 核对当前工作区和现有配置
 
-- Multica 网页为 `http://localhost:7300`，API 为 `http://localhost:7301`。工作区使用本机实例的 **Yola**。
-- 工作项目是 `/home/guangchenj/share/MyProjects/proj-snap-dyn`。先读项目的 README 和适用的 `AGENTS.md`。已有研究材料以只读方式使用。作者明确指定输出目录时直接采用，相对路径以研究项目为基准。未指定时沿用 Issue 或 Project 配置的论文输出目录，demo 默认用 `/home/guangchenj/share/MyProjects/proj-snap-dyn/outputs/paper-team/`。在项目说明、Issue 和派工中记录实际输出的绝对路径。核对四个 Agent 的运行环境能访问该目录，有路径或权限问题时报告具体目录。
-- 沿用已有的 `draft/`、`lit/`、`notes/` 和 `status/` 子目录，按需要在输出根目录写 `index.md` 记录版本和交付位置。新任务的配置、日志和临时脚本放在 `runs/<Issue ID>/` 下。文件交接优先给出相对项目根目录的路径。
-- Git 仓库里的角色 Skills 和写作资料由本仓库维护。可导入的文件是 `dist/multica-paper-team.skill`。缺少该文件时，从本仓库运行 `python3 scripts/export_multica_skill.py`。
-
-CLI 已配置独立的本地 profile `yola-local`。使用这台机器已经安装的 Multica CLI：
+从用户当前打开的 Multica 工作区开始。通过 CLI 代办时，用已登录的 `multica` 命令。先列出工作区和现有配置，再决定要复用或补齐什么。已有相同名称时核对用途及所属工作区。
 
 ```bash
-MULTICA=/home/guangchenj/share/MyProjects/yola/.yola/multica-selfhost/bin/multica
-"$MULTICA" auth status
-"$MULTICA" workspace list --output json
+multica auth status
+multica workspace list --output json
 ```
 
-如果 CLI 尚未授权，在可交互的终端启动 `"$MULTICA" login`，请作者在浏览器确认一次，再继续。如果当前环境无法打开授权页，请给作者完整的本地 CLI 路径和 `login` 命令。确认工作区后，用它的 UUID 加上 `--workspace-id` 执行后面的工作区命令。可以在当前 shell 定义 `mc() { "$MULTICA" --workspace-id "$WORKSPACE_ID" "$@"; }`。
+CLI 当前选错工作区时，可切换到用户当前使用的工作区，或给相关命令传 `--workspace-id`。仅在需要登录云端时运行 `multica setup cloud`，按提示完成授权。 [Multica CLI](https://multica.ai/docs/cli)
 
-用 `mc runtime list --output json` 找到本机在线的 OpenCode 运行时，记录 UUID。团队共用这台执行机，才能访问同一份只读材料和输出目录。如果没有可用的 OpenCode 运行时，请报告检测到的运行时和具体缺项。
-
-## 2. 导入 Skill，建立原生 Agent 和小队
-
-先列出已有的 Skills、Agent、小队和项目。使用返回的完整 UUID。重跑时复用名称和用途相符的测试资源；如果有重名配置且无法确定归属，报告冲突。对复用的 Agent 使用 `skills add` 保留已有挂载。
+确认工作区后，检查已有配置。
 
 ```bash
-mc skill import --file dist/multica-paper-team.skill --on-conflict skip
-mc skill list --output json
-mc agent list --output json
-mc squad list --output json
-mc project list --output json
+multica runtime list --output json
+multica skill list --output json
+multica agent list --output json
+multica squad list --output json
+multica project list --output json
 ```
 
-更新本 demo 时，先运行 `python3 scripts/export_multica_skill.py`，确认同名 Skill 来自本仓库后，再用 `mc skill import --file dist/multica-paper-team.skill --on-conflict overwrite` 更新。给现有 Alice 同步下方角色指令时，保留用户额外配置的权限和要求。继续同一个 Issue 时，把新的开场任务交给 Alice，前一轮的候选贡献作为待核对的讨论记录处理。
+## 2. 导入或更新工作区 Skill
 
-分别创建 Alice、Carol、Bob、Dave。每次创建都把该角色下面的完整文字传给 `--instructions`，并指定 OpenCode 的 `--runtime-id`。复用同一 demo 的 Agent 时，先用 `mc agent get AGENT_UUID` 核对角色指令。如果现有指令仍要求交整稿，用 `mc agent update AGENT_UUID --instructions ...` 更新相应段落并保留作者增补的要求。所有 Agent 挂同一个原生 Skill，每次论文任务开始时加载，并按自己的角色读对应指南。派工前核对研究根目录、作者指定的输出目录和本地论文模板。作者的最新指示优先于 Issue 和 Project 的默认配置。使用绝对路径运行初始化、下载、图表和写文件命令。
-
-### Alice · 论文小队队长
-
-> 你是 Alice，这篇论文的研究协调者。每次开工先加载 `multica-paper-team` Skill。本轮只派工、起草和交付一小块，附件也遵循本轮范围。旧 Issue 即使要求整份初稿，也只从当前的一小块继续。首轮盘点证据并拟定正文和附录框架，提出一个下一步，贡献从推导、实验和文献对照中逐渐凝练。用小队名册中的准确 `@` 提及，让 Carol 调研和起草选定的小块，请 Bob 只评阅该版本，有明确交接收益时让 Dave 处理事务。每轮交付后等作者反馈。作者明确要求把已经审阅的部分合在一起时，再安排整稿组装。实验运行期间先写有依据的部分。改图和调整实验计划时，把原因和受影响的主张留在原 Issue。
-
-### Carol · 博士生研究者
-
-> 你是 Carol。每次开工先加载 `multica-paper-team` Skill，负责文献检索、筛选、归档、全文阅读和当轮指定的小段草稿。只提交这块的文件和版本。记录 DOI 或 arXiv ID、全文来源、存放路径和页码。本轮需要写入论文模板时，使用已交接的模板入口和输出目录。初测已观察到的结果照常写，在相关段落或图注说明一次范围。全量运行进度记在实验记录。改图时一起核对图注、正文引用和数据版本。实验计划有增减时，把理由和关联的主张回报给 Alice。先写有依据的理论、方法和结果，再写引言。贡献措辞随论证完善，摘要从写好的各节归纳。
-
-### Bob · 独立评阅
-
-> 你是 Bob。每次开工先加载 `multica-paper-team` Skill，独立检查本轮交接的一小块及其指定版本。核对主张、推导、统计单位和引用原文，列出实质性问题，给出具体修订和证据位置。在原 Issue 回报该块的评阅结果。
-
-### Dave · 研究事务
-
-> 你是 Dave。使用 `multica-paper-team` Skill，处理有明确范围和可核对交付的事务，例如看实验日志、整理文献文件和授权的 SSH 传输。报告做了什么、在哪里找到结果、如何核对。文献相关性和实质判断由 Carol 负责。
-
-检查并补齐 Skill 和小队成员绑定。`AGENT_ID`、`SKILL_ID`、`SQUAD_ID` 等变量使用你刚核对的实际 UUID：
+在 Skill 仓库根目录运行 `python3 scripts/export_multica_skill.py`，生成 `dist/multica-paper-team.skill`。在工作区的 **Team → Skills → New skill → Import from local** 导入，或使用下面的 CLI 命令。
 
 ```bash
-mc agent skills list "$AGENT_ID" --output json
-mc agent skills add "$AGENT_ID" --skill-ids "$SKILL_ID"
-mc squad create --name '论文小队' --leader "$ALICE_ID"
-mc squad member list "$SQUAD_ID"
-mc squad member add "$SQUAD_ID" --member-id "$CAROL_ID" --type agent --role '博士生研究者'
+multica skill import --file dist/multica-paper-team.skill
 ```
 
-对 Bob 和 Dave 同样补齐成员和角色。保留小队选出的 Alice 队长，复用已有兼容小队时保留其它配置。
-
-## 3. 创建并启动首条研究 Issue
-
-创建或复用 Multica Project `proj-snap-dyn`，在项目说明记录上面的只读材料和输出目录。读取线上实际配置。若旧 demo 仍沿用 `yola/.yola/proj-snap-dyn/native/` 且作者没有另选目录，用 `mc project update PROJECT_UUID --description ...` 应用上面的 demo 默认值，保留其余描述和设置。作者指定本地模板时，记录模板路径和入口。写作副本和编译产物放在选定的输出目录。把下面的内容作为 Issue 描述，标题用 **讨论论文研究问题与下一步文献检索**。用 CLI 把任务分给原生小队并设为 `todo`，由 Multica 唤起 Alice。
-
-### 给 Alice 的首条 Issue 正文
-
-> 请盘点现有实验观察、推导及其假设和未完成的结果，在项目里存下出处和正文、附录的工作框架。这一轮只给我简短的盘点和一个下一步建议，例如一个方法小节、一张图和图注，或一个结果段落的大纲。后续按我选定的部分逐轮起草和修订。已完成的测试可以正常写，在相关段落或图注交代一次测试范围。全量实验的进度写进实验记录。写作发现需要改图或增减实验时，记录原因和受影响的主张。候选贡献从证据和讨论中逐步形成。把本轮盘点和建议留在这条 Issue，有疑问就问我一个具体的实验、推导或范围问题。
->
-> 公式从全文的叙述顺序和篇幅来规划。先定正文要讲的模型、假设和核心结果，再安排附录中的长推导。逐段改稿时一起检查符号、编号、引用、断行和版面，核对精简或重排后的公式与原推导一致。
->
-> 工作项目为 `/home/guangchenj/share/MyProjects/proj-snap-dyn`，只读以下研究片段。我的输出目录采用此 Issue 指定的路径，未指定时使用 `/home/guangchenj/share/MyProjects/proj-snap-dyn/outputs/paper-team/`。如果我给出本地论文模板，使用其格式和入口，只在输出目录的副本里写这一轮的小块。
->
-> - `docs/latex_notes/chapters/appendix_contribution_memo/01_supported_contributions.tex` 第 61–113 行。
-> - `docs/latex_notes/chapters/appendix_contribution_memo/02_result_dependent_contributions.tex` 第 1–88 行。
-> - `docs/game_dyn_infer/63_icml2027_mechanism_figures_guide.md` 第 20–50 行，确实需要说明已有实验时使用。
-
-按项目和标题检查已有任务，复用同一个 Issue。先检查现有描述。如果它仍要求交一整版论文，只改那段交付要求，写清本轮的一小块，保留研究材料范围和历史回贴。若旧 Issue 仍写着 demo 的旧 `yola/.yola/proj-snap-dyn/native/` 路径，同步为已核对的实际输出路径，保留资料范围和历史回复。创建时用 `mc issue create --project "$PROJECT_ID" --assignee-id "$SQUAD_ID" --status todo --title ... --description-stdin`，从 stdin 传入正文，保持 Markdown 换行。如果复用的任务还在 Backlog，先核对其正文和受派小队，再用 `mc issue update "$ISSUE_ID" --assignee-id "$SQUAD_ID" --status todo` 启动一次。旧轮次已交付时，从最新一块接续，等作者指定下一小块再启动写作。
-
-真实论文材料按作者批准的来源片段和模型使用。核对运行配置是否符合此前为这些摘录批准的 DeepSeek 范围；如果当前运行时无法确认模型，先用合成材料验证派工，报告真实论文任务的具体阻塞。
-
-## 4. 跟跑并交付到 Multica
-
-核对四名 Agent 的 `instructions`、OpenCode 运行时、Skill 挂载、小队成员和 Issue 状态。用下面的命令检查队长和后续成员的运行以及回贴：
+项目仓库中的 submodule、软链接或本地 agent 的 Skills 目录供本地工具发现。Multica 原生小队使用导入到工作区并挂载到 Agent 的版本。修改仓库后重新打包，并在已确认来源的同名工作区 Skill 上应用更新。
 
 ```bash
-mc issue runs "$ISSUE_ID" --output json
-mc issue comment list "$ISSUE_ID" --output json
+multica skill import --file dist/multica-paper-team.skill --on-conflict overwrite
 ```
 
-每轮状态检查后根据实际进展继续等待、诊断运行错误或跟进缺件。缺作者选择时，在 OpenCode 中转述 Alice 的具体问题；收到答复后，用 CLI 将该答复发到原 Issue。只有确认 Alice、Carol 或交付者的原帖没有附上稿件，且本机已有核对过的稿件文件时，才从输出目录用 `mc issue comment add "$ISSUE_ID" --content ... --attachment ... --idempotency-key ...` 补发一次。回贴正文给出版本、主要证据和待补结果。
+归档导入的覆盖操作由该 Skill 的创建者执行。更新后核对工作区里的内容和 Agent 挂载。 [Multica Skills](https://multica.ai/docs/skills)
 
-返回可打开的 Issue 链接、实际运行状态、本轮交付和需要作者决定的下一步。以本轮约定的小块为验收范围，正文或附件出现在 Issue 里后即可交付本轮。
+## 3. 按角色复用 Agent 和小队
+
+队长、研究者、独立评阅者和事务助手可以使用任意名称。现有 Agent 的职责和运行时适合本项目时直接复用。每个角色挂载同一份 Skill，并在 Agent 指令中选用相应的简短说明。更新旧 Agent 时，把加载 Skill、交付范围和角色职责补齐，保留用户另行配置的要求。
+
+| 角色 | 可复制到 Agent 的指令 |
+| --- | --- |
+| 队长 | 每次论文任务先加载 `multica-paper-team`。从当前 Issue 和 Project 取得研究路径与当轮目标。每轮只安排和交付一小块，交完等作者反馈。根据小队名册的实际成员派工。作者要求合并已审阅的内容时再安排整稿组装。 |
+| 研究者 | 每次论文任务先加载 `multica-paper-team`。调研、取得并阅读文献，记录全文、引文出处和缺件。用核对过的证据和指定模板起草本轮的一小块，在原 Issue 回报其版本。 |
+| 独立评阅者 | 每次论文任务先加载 `multica-paper-team`。独立核对交接的小块及版本，检查推导、实验和引用的支撑。在原 Issue 返回具体修改和证据位置。 |
+| 事务助手 | 每次论文任务先加载 `multica-paper-team`。负责指定的实验监看、批量整理或授权的文件传输，使用交接给你的环境和路径。交付保存位置及核对结果。 |
+
+用能执行该角色任务的已连接运行时创建或选择 Agent。在 **Runtimes** 核对实际机器，确认它能读取研究资料和需要的模板，能写到本轮输出目录。不同机器上的路径可以不同。交接时使用接收方可访问的路径或已有共享文件。运行时变更后重新核对路径，避免把一台机器的绝对路径直接交给另一台。几个项目共用 Agent 时，按新任务需要选合适的既有 Agent 或运行时配置。
+
+在工作区将 Skill 挂到相应 Agent，并在小队名册填写角色。下列命令使用从当前工作区查到的 UUID。
+
+```bash
+multica agent skills list "$AGENT_ID" --output json
+multica agent skills add "$AGENT_ID" --skill-ids "$SKILL_ID"
+multica squad member list "$SQUAD_ID"
+```
+
+如果需要创建 Agent 或小队，在界面设置或使用 `multica agent create --name ... --runtime-id ... --instructions ...`、`multica squad create --name ... --leader ...` 和 `multica squad member add ... --member-id ... --type agent --role ...`。核对实际角色和 Skill 挂载后再派工。 [Multica 运行时](https://multica.ai/docs/daemon-runtimes) · [Multica 小队](https://multica.ai/docs/squads)
+
+## 4. 按项目配置首轮 Issue
+
+Skill 和小队就绪后，打开用户选择的 Issue。已有 Project 可以保存共用设置。也可以直接在一条 Issue 填全本轮设置。只有要启动新任务时才创建 Issue。作者最新的设置优先，相对路径以该运行时上的研究目录为基准。
+
+```text
+研究目录 <执行机上的研究目录>
+输出目录 <执行机上的用户指定目录，可选>
+本地论文模板 <模板文件，或目录和入口，可选>
+本轮资料 <需要读取的文件、章节或资源>
+本轮交付 <一小块，例如一段推导、一张图和图注、一小节附录>
+```
+
+未指定输出时沿用该项目已有的论文工作区，必要时使用研究目录下的 `outputs/paper-team/`。如果连资料可读性或输出权限都无法确认，把具体路径问题反馈在原 Issue，继续能完成的部分。输出目录和模板可以按项目或轮次更换。
+
+把 Issue 交给原生小队并设为 **Todo**，由队长开始处理。现有 Issue 从最近已确认的内容继续，旧描述中要求交整稿的部分改为本轮的一小块。CLI 创建时可用 `multica issue create --project "$PROJECT_ID" --assignee-id "$SQUAD_ID" --status todo --title ... --description-stdin`，从标准输入传正文。
+
+## 5. 检查一次真实交付
+
+打开这条 Issue 的执行记录，核对实际 runtime、**Context received** 中的工作区 Skill，以及 Agent 的交付。收据显示的是包的传递情况。Agent 是否按 Skill 工作，看当轮产物是否写进指定目录、是否使用指定模板、是否只交约定的一小块。检查 CLI 任务和回贴时可用 `multica issue runs "$ISSUE_ID" --output json` 和 `multica issue comment list "$ISSUE_ID" --output json`。 [Multica Skill 交付检查](https://multica.ai/docs/skills#check-skill-delivery-and-tool-calls)
