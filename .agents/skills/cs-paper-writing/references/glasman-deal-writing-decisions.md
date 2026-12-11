@@ -1,0 +1,19 @@
+# Writing decisions for scientific papers
+
+Source: Hilary Glasman-Deal, *Science Research Writing: For Non-Native Speakers of English*, Imperial College Press, 2010. The references below use the printed page numbers.
+
+## Choose what to write now
+
+- **Drafting order.** For a conventional research article, the book recommends drafting the central Methodology and Results material before writing the Introduction. The Abstract is derived from the written paper. The book presents sections in the order readers see them. In a different article form, draft the corresponding technical material and follow the structure used by the field. See pp. 1–2 and 197–199.
+- **A useful next piece.** Identify the current writing goal, the concepts the reader needs first, and the smallest piece that can advance the argument with the available material. Evidence readiness sets what can be stated or checked. With several feasible choices, compare what each would make clear and recommend one. A usable model definition, proof step, or description of a procedure can be developed while results are pending. A well-supported result can be written first when its prerequisites and scope are clear. This is an adaptation for staged team writing.
+- **Venue and field.** Use recent articles of a similar type and the target venue's author guidance to calibrate section structure and the amount of detail. Use the Methodology and Results models as choices to adapt to the topic. See pp. ix, 44, 66–67, 91 and 123.
+
+## Present the technical material
+
+- **Orient the reader first.** Give enough of the method or model to make the details intelligible. Introduce the purpose, procedure or comparison, then supply precise details and the reasons for significant choices. Explain borrowed methods enough for the reader to follow the present work. Where a method detail primarily explains a finding, it can appear with that result. See pp. 59–64 and 116–117.
+- **Give the equation a job.** The method example on p. 70 says what quantity needs to be obtained and how it is related to measurements, gives the formula, and defines its symbols and sign convention nearby. Apply that pattern by stating what a formula defines, computes, or compares, then use the prose and notation together to make its meaning clear. Preserve the assumptions and distinguish an identity, approximation, and inference. Choose a display, alignment, or semantic line break to help the reader follow it. Inspect the actual template at column width. The layout checks are adaptations for mathematical manuscripts.
+- **Use evidence suited to the claim.** For a mathematical claim, give the relevant assumptions and proof or source. For an empirical claim, give the relevant observation and conditions. For an interpretation, identify what supports it and where uncertainty remains. When presenting results, show the foundation a reader needs for the key finding. Direct attention to the important comparison and explain what to take from it. Give detail according to significance and develop the implications in Discussion. See pp. 117–123 and 174–176.
+
+## Decide where detail belongs
+
+Give the main text the argument and the assumptions and evidence needed to interpret it. Use the appendix for material that supports a specific claim or enables reproduction, within the venue's constraints. Keep detailed Markdown notes rich enough for another team member to reconstruct the reasoning and revisit choices. These notes can retain intermediate derivations, source locators, experiment versions, alternatives and open checks. Link them to the corresponding draft so they inform later revisions and assembly. This working-file practice adapts the book's discussion of reader needs and reproducibility on pp. 60–63 to collaboration and page-limited manuscripts.

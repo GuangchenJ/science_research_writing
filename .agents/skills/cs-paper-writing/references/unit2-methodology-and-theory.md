@@ -1,6 +1,6 @@
 # Unit 2: Methodology, Preliminaries & Theory
 
-Distilled from Glasman-Deal, *Science Research Writing* (2010), Unit 2 (pp. 44–90), adapted for ICML Method, Preliminaries, and Theoretical Analysis sections.
+Distilled from Glasman-Deal, *Science Research Writing* (2010), Unit 2 (pp. 44–90), with examples adapted for Method, Preliminaries, and Theoretical Analysis. See [writing decisions from Glasman-Deal](glasman-deal-writing-decisions.md) for the general principles and their team-workflow applications.
 
 > **When to draft**: **Stage 2 — early while experiments are still running!** Formalizing notation, algorithm steps, and design justifications early reveals bugs, hidden assumptions, and missing ablations before compute is wasted.
 
@@ -10,14 +10,14 @@ Distilled from Glasman-Deal, *Science Research Writing* (2010), Unit 2 (pp. 44�
 
 Unlike a classroom lab report (written for teachers who already know the right method), a research paper **teaches peers a new method and persuades them to trust it** (p. 44, 60). You must communicate both *"this is exactly what we built/proved"* AND *"we had principled reasons for every design decision."*
 
-Select and order from these four components (always moving **top-down: show the wall before examining the bricks**, p. 60):
+Select components for the topic and venue. A brief overview usually helps the reader place the details, especially when the procedure is unfamiliar (pp. 59–60, 66–67).
 
 | Component | Core Moves (Glasman-Deal) | ICML Adaptation & Concrete Content |
 | :--- | :--- | :--- |
 | **1. Overview, Setup & Sources** | • General overview of the method/framework<br>• Restate the research purpose/problem<br>• Supply essential background & sources of base models/tools | Start with a 1-paragraph architectural/conceptual overview (ideally pointing to **Figure 2 / Pipeline diagram**), followed by **Preliminaries / Problem Formulation** with unambiguous notation (synced to `04_method_and_theory_spec.md`). |
 | **2. Precise Details, Justification & Rigor** | • Exact reproducible technical specifications<br>• **Justify design choices** (and why alternatives were rejected)<br>• Signal that appropriate care/rigor was taken | Present exact equations, loss functions, **Algorithm 1** pseudocode, complexity ($O(\cdot)$), and theoretical guarantees (Theorems/Propositions with assumptions stated explicitly). Never drop an equation without stating *why* it has that form. |
 | **3. Relation to Prior Methods** | • Distinguish what is **identical** (Option 1), **similar/modified** (Option 2), or **significantly different/novel** (Option 3) vs. prior work | Give brief self-contained summaries of borrowed components (professional courtesy — do not force readers to look up cited papers to follow your math, p. 63), while spotlighting your exact novel modification! |
-| **4. Assumptions & Scope *(Optional)*** | • *Only if needed* (p. 66: omit if no significant difficulty occurred!): frame technical assumptions or trade-offs constructively | Never volunteer minor or invisible flaws. When a real assumption or trade-off will clearly be noticed by reviewers, state it cleanly, minimize its practical impact, and pair it with mitigation or robustness (pp. 66, 87). |
+| **4. Difficulties & scope where relevant** | • Explain a difficulty when it affects the procedure or interpretation (pp. 65–67). | State the assumptions a model or theorem depends on. For a methodological difficulty, explain its practical effect and any relevant mitigation or robustness check. |
 
 ---
 

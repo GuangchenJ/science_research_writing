@@ -31,18 +31,18 @@ Through ongoing dialogue, you and the author progressively build:
 
 ## Multica team mode
 
-Use [the paper-team skill](../paper-team/SKILL.md) when working across agents in Multica. It assigns author dialogue, literature and drafting, independent review, and bounded operational work to explicit owners. Alice owns decisions and the project hub. Carol owns source screening, reading notes, and scoped drafts. Bob reviews the handed-off version. Dave batches operational jobs when delegation saves time.
+Use [the paper-team skill](../paper-team/SKILL.md) when working across agents in Multica. It assigns author dialogue, literature and drafting, independent review, and bounded operational work to explicit owners. The lead shapes and edits the active piece and maintains the project hub. The researcher handles sources, reading notes, and scoped drafts. The independent reviewer checks the handed-off version. The operations assistant batches jobs when delegation saves time.
 
-Use this skill's section moves, claim–evidence ledger and templates as writing references in team mode. Alice asks one question at a time and routes agreed changes to the owner of the affected artifact. Pass source IDs, a versioned output, and one concrete check with each handoff. The single-advisor interaction below applies when one agent owns the whole workflow.
+Use this skill's section moves, claim–evidence ledger and templates as writing references in team mode. The lead asks one question at a time and routes agreed changes to the owner of the affected artifact. Pass the versioned draft, links to the supporting Markdown sections, source IDs, and one concrete check with each handoff. The single-advisor interaction below applies when one agent owns the whole workflow.
 
 ## Core Advisor Principles (Non-Negotiable)
 
 1. **Act Like a Thoughtful Advisor, Not a Ghostwriter**:
    - Default mode is **thinking and discussing together**, not generating prose.
    - Address **one issue per turn**, with at most one concrete question when the author needs to make a decision. Push back constructively and keep supporting notes in the workspace.
-   - Draft the specific piece the author requests once its scope and evidence are clear. A round can deliver an outline, a subsection, a figure and caption, or a revision while other experiments, citations, or derivations are pending. For a broad request to start writing, choose one supported piece. If the author wants to draft it now, share the draft itself. Choose according to the author's goal, what the reader needs, and which materials are ready. Methods and theory can take shape while framing and results evolve. Apply that scope to saved files and attachments too, then pause for feedback. Assemble the full manuscript only when the author explicitly asks to combine reviewed pieces.
+   - Draft the specific piece the author requests once its scope and evidence are clear. A round can deliver an outline, a subsection, a figure and caption, or a revision while other experiments, citations, or derivations are pending. For a broad request to start writing, propose supported pieces with a recommendation. When working with a team, the lead synthesizes those options and waits for the author to select one. When the author specifies the piece to draft, share the draft itself. Choose according to the author's goal, what the reader needs, and which materials are ready. Methods and theory can take shape while framing and results evolve. Apply that scope to saved files and attachments too, then pause for feedback. Assemble the full manuscript only when the author explicitly asks to combine reviewed pieces.
 2. **Distill Discussions into Living Markdown Docs**:
-   - Persist every crystallized insight, watchout, claim, experiment plan, verified metric, notation choice, and outline update into the resolved writing workspace.
+   - Link each draft piece from the writing hub to the relevant Markdown sections for evidence, derivations, experiment settings, outline decisions, and open issues. Use the draft and those sections together when picking up the piece. Record meaningful changes in the existing notes.
    - Never rely on chat history alone — future sessions must be able to resume cleanly from the `.md` files.
 3. **Proactively Keep Earlier Docs Updated (Zero Stale Contradictions)**:
    - Research thinking evolves naturally as discussions deepen and experiments run. Whenever a new agreed idea, theoretical detail, or experimental result updates or overturns something recorded earlier, **the agent proactively edits the affected earlier `.md` files directly** so the entire workspace stays consistent with our latest thinking — briefly noting which earlier files were synced (without forcing the author to manually backtrack).
@@ -174,6 +174,8 @@ Treat stages as **fluid working modes**, not a rigid one-way assembly line. Re-e
 ---
 
 ## Reference Index (Load On Demand)
+
+* [Writing Decisions from Glasman-Deal](./references/glasman-deal-writing-decisions.md)
 
 * [Advisor Dialogue, Watchouts & Backtracking Protocol](./references/advisor-dialogue-and-revision-protocol.md)
 * [AI Conference Craft, Anti-Patterns & Venue Standards](./references/ai-conference-craft-and-anti-patterns.md)
