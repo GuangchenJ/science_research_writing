@@ -24,7 +24,7 @@
 | **4** | **Experiments** | Answer `RQ1`–`RQk` with evaluated results & ablations | `CLM-01`..`CLM-04`, `EXP-01`..`EXP-04` | **Table 1**, **Table 2**, **Fig. 3**, **Fig. 4** | 2.75 | `experiments.md` |
 | **5** | **Discussion, Limitations & Conclusion** | Echo Intro → map to field → honest limits → future work | Synthesizes all | — | 0.75 | `discussion_conclusion.md` |
 | — | **Venue-Required Statement / Checklist** *(excluded from {{PAGE_LIMIT}} pp if applicable)* | Broader impact / ethics / checklist per {{VENUE}} CFP | {{VENUE}} policy | — | ~0.25 | `discussion_conclusion.md` |
-| **App.** | **Appendices A–D** *(excluded from 8 pp)* | Full proofs, hyperparameters, extended benchmarks, extra plots | Reproducibility | Proofs, App. Tables/Figs | — | *(Tracked per section)* |
+| **App.** | **Appendix / Supplement** *(apply the venue's rules)* | Proofs, reproducibility details, and additional evidence linked to a main-text claim | Main-text claims as needed | Supporting proofs, tables, and figures | As needed | [appendix.md](appendix.md) |
 
 ---
 
@@ -45,6 +45,7 @@
 - **Intro Gap ↔ Discussion Resolution**: Does Section 5 directly answer the exact gap set up in Section 1 using echoing terms?
 - **Method Constraints ↔ Discussion Limitations**: Is every limitation in Section 5 foreshadowed earlier in Section 3 or Section 4?
 - **Claims ↔ Tables/Figures**: Does every bullet in Intro Contributions point to a verified result in `03_experiment_ledger.md`?
+- **Main Text ↔ Appendix**: Does each supplement piece have a precise callout, and does the main text give the assumptions and evidence needed to follow its argument?
 
 ---
 

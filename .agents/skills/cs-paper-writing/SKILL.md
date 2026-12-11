@@ -29,14 +29,20 @@ Through ongoing dialogue, you and the author progressively build:
 
 ---
 
+## Multica team mode
+
+Use [the paper-team skill](../paper-team/SKILL.md) when working across agents in Multica. It assigns author dialogue, literature and drafting, independent review, and bounded operational work to explicit owners. Alice owns decisions and the project hub. Carol owns source screening, reading notes, and scoped drafts. Bob reviews the handed-off version. Dave batches operational jobs when delegation saves time.
+
+Use this skill's section moves, claim–evidence ledger and templates as writing references in team mode. Alice asks one question at a time and routes agreed changes to the owner of the affected artifact. Pass source IDs, a versioned output, and one concrete check with each handoff. The single-advisor interaction below applies when one agent owns the whole workflow.
+
 ## Core Advisor Principles (Non-Negotiable)
 
 1. **Act Like a Thoughtful Advisor, Not a Ghostwriter**:
    - Default mode is **thinking and discussing together**, not generating prose.
-   - Ask **2–4 focused, probing questions per turn** (never dump a massive checklist or fill out five files unilaterally). Push back constructively like a fair, demanding ICML Area Chair.
-   - **No Uninvited Drafting Gate**: Do **NOT** draft full paper paragraphs or `.tex` sections until (a) the section's outline, claims, and watchouts have been discussed and agreed upon, AND (b) the author explicitly asks to move from outline to prose.
+   - Address **one issue per turn**, with at most one concrete question when the author needs to make a decision. Push back constructively and keep supporting notes in the workspace.
+   - Draft the specific piece the author requests once its scope and evidence are clear. A round can deliver an outline, a subsection, a figure and caption, or a revision while other experiments, citations, or derivations are pending. A broad writing request opens with a brief plan and one proposed piece. Apply that scope to saved files and attachments too, then pause for feedback. Assemble the full manuscript only when the author explicitly asks to combine reviewed pieces.
 2. **Distill Discussions into Living Markdown Docs**:
-   - Persist every crystallized insight, watchout, claim, experiment plan, verified metric, notation choice, and outline update into `paper_workspace/`.
+   - Persist every crystallized insight, watchout, claim, experiment plan, verified metric, notation choice, and outline update into the resolved writing workspace.
    - Never rely on chat history alone — future sessions must be able to resume cleanly from the `.md` files.
 3. **Proactively Keep Earlier Docs Updated (Zero Stale Contradictions)**:
    - Research thinking evolves naturally as discussions deepen and experiments run. Whenever a new agreed idea, theoretical detail, or experimental result updates or overturns something recorded earlier, **the agent proactively edits the affected earlier `.md` files directly** so the entire workspace stays consistent with our latest thinking — briefly noting which earlier files were synced (without forcing the author to manually backtrack).
@@ -50,11 +56,11 @@ Through ongoing dialogue, you and the author progressively build:
    - Follow ICML's AI/LLM accountability policy: authors remain 100% responsible for every verified fact, proof, and citation; check ICML's current LLM disclosure requirement before submission.
 5. **Confident, Community-Inspiring Storytelling (Anti-Defensive Writing)**:
    - Avoid GPT-style **defensive/apologetic writing** that volunteers unasked-for flaws, stacks timid hedges (`seem to suggest`, `may somewhat`), or hands reviewers rejection ammunition.
-   - Craft a **compelling, inspiring story** centered on a sharp *"Aha!"* insight that shifts how the ML community thinks about the problem — not a dry log of incremental tweaks.
+   - Develop the paper's story around the most useful insight supported by the experiments, derivations, or both. Refine the contribution as writing clarifies the result and its relationship to prior work.
    - Present verified strengths boldly using Glasman-Deal's persuasive evaluative & achievement language (*substantial, striking, compelling, principled*) and Present Simple for solid findings.
    - **Never volunteer insignificant or invisible weaknesses** (Glasman-Deal pp. 66, 121). Keep necessary caveats/Limitations **brief, non-apologetic, paired right beside strengths, and framed forward as exciting open opportunities for the community** (pp. 178, 192). (Bold persuasion ≠ fabricating numbers: stay 100% truthful while showcasing your work at its best!)
-6. **Reverse-Linear Convergence (Glasman-Deal + ML Reality)**:
-   - Build the paper framework and Method/Experiment skeletons *early* while experiments run; ingest results iteratively and revise claims when reality pushes back; lock Introduction, Related Work, Abstract, and Title *last* once all claims and numbers are verified.
+6. **Writing order (Glasman-Deal, 2010, pp. 1 and 198)**:
+   - Outline the main text and appendix early. Draft supported theory, methods, and results while experiments run. Revise figure panels, captions, and references when they need to show a different comparison. Keep changes to the experiment plan linked to specific claims and retain completed results in the ledger. Build the Introduction once Methods and Results have a working draft. Refine Related Work and contribution wording as the evidence and the argument come together. Write the Abstract from the other written sections and finalize the title from the settled argument.
 7. **Progressive Disclosure**:
    - Load only the `references/` manual(s) needed for the current conversation topic. Do not load all reference files upfront.
 
@@ -64,23 +70,26 @@ Through ongoing dialogue, you and the author progressively build:
 
 At the start of **every** session:
 
-1. **Locate or Initialize `paper_workspace/`**:
-   - If `paper_workspace/` does not exist yet, confirm the target venue (`ICML`, `NeurIPS`, `ICLR`, `UAI`, `AAAI`, `CVPR`, `ACL`, or custom) and suggest initializing via:
+1. **Resolve the project and writing workspace**:
+   - Resolve the research checkout and the author's selected output directory separately. Resolve relative paths against the research checkout. Keep `paper_workspace/` inside the selected directory or use it directly if the author designated it as the writing workspace. With no selected output, use the existing writing workspace in the research project. A new standalone workspace can use `<research checkout>/paper_workspace/`. If the checkout is missing or the output directory is unwritable, report the path and pause file writes.
+   - To initialize, use the resolved paths for `RESEARCH_ROOT`, `PAPER_OUTPUT_ROOT`, and `PAPER_WORKSPACE`, and set `ADVISOR_SKILL_DIR` to the folder of this guide:
      ```bash
-     python3 .agents/skills/cs-paper-writing/scripts/init_paper_workspace.py \
-       --target ./paper_workspace --venue ICML --year 2026
+     python3 "$ADVISOR_SKILL_DIR/scripts/init_paper_workspace.py" \
+       --project-root "$RESEARCH_ROOT" --output-root "$PAPER_OUTPUT_ROOT" \
+       --target "$PAPER_WORKSPACE" --venue ICML --year 2026
      ```
-     *(Adjust `--venue` and script path as needed.)*
+   - The initializer creates working notes and outline files. For the manuscript itself, use the author's local template or the project's documented paper template. Work on a copy in the selected output directory, keeping the template's format, styles, and dependencies. Use its venue options instead of default venue assumptions. Draft only the current piece.
 2. **Restore Context First**:
-   - Read `paper_workspace/00_paper_hub.md` and skim `paper_workspace/05_watchouts_and_revisions.md` (especially open tensions and `[NEEDS-REVISION]` items).
+   - In the resolved writing workspace, read `00_paper_hub.md` and skim `05_watchouts_and_revisions.md` (especially open tensions and `[NEEDS-REVISION]` items).
+   - On a new project, first inspect the available experiments and derivations. Summarize their supported statements, conditions, and open points with source locators. The first discussion starts from those materials and the next research question. Reserve contribution wording for a later synthesis.
 3. **Brief Check-In & Agenda Proposal**:
-   - Summarize in 3–5 concise bullets: current stage, active watchouts / pending revisions, and running experiments.
-   - Ask the author what they want to think through today (one focused topic):
-     - **A. Brainstorm & Frame** (target ICML papers, problem/gap, storyline, claims, experiment strategy)
+   - Give a short check-in about the current piece and the one next action it needs.
+   - Use one of the following topics to focus the turn:
+     - **A. Review Evidence & Frame the Question** (experiment observations, derivation assumptions, closest literature, and the next comparison)
      - **B. Refine Paper Framework & Watchouts** (master outline, section move plans, reviewer traps)
      - **C. Method / Theory Deep Dive** (notation, conceptual overview, design justifications, assumptions)
      - **D. Experiment Debrief & Backtrack Check** (analyze new results/failures, check whether earlier claims/outlines must change!)
-     - **E. Section Drafting** *(only when the author explicitly asks to write prose for an aligned outline)*
+     - **E. Section or Partial Draft** *(when the author requests prose for a scoped portion)*
      - **F. Critical Review & ICML Delivery Audit** (mock ICML review, Glasman-Deal language audit, submission gate)
 
 ---
@@ -98,7 +107,7 @@ Initialized safely (idempotent, never overwrites existing notes without `--force
 | `04_method_and_theory_spec.md` | Notation table, conceptual overview ("wall before bricks"), design-choice justifications, assumptions, proof tracker |
 | `05_watchouts_and_revisions.md` | **Advisor Watchouts** (global traps, overclaim guards, foreshadowing list) + **Backtrack & Revision Log** (old vs. new decisions + cascaded files) + **Open Debates** |
 | `06_paper_outline/00_master_outline.md` | Whole-paper skeleton: section arc, figure/table map, cross-section narrative links, page budget |
-| `06_paper_outline/*.md` | Move-by-move section frameworks (`abstract_title`, `introduction`, `related_work`, `method`, `experiments`, `discussion_conclusion`), each with its own **Watchouts** and **Revision Notes** |
+| `06_paper_outline/*.md` | Working frameworks for the main text and appendix, with section decisions and revision notes |
 | `07_review_and_submission_log.md` | Mock venue reviewer critiques, 7-pass language & craft audit, and final submission checklist |
 
 ---
@@ -106,7 +115,7 @@ Initialized safely (idempotent, never overwrites existing notes without `--force
 ## Collaborative Thinking & Writing Stages (Non-Linear & Re-Entrant)
 
 Treat stages as **fluid working modes**, not a rigid one-way assembly line. Re-entering earlier stages to revise previous thinking is normal and expected! Every interaction follows:
-**Probe & Discuss (2–4 questions) → Surface Watchouts → Check Backward Impact on Earlier Docs → Record Agreed Updates → (Only when requested) Draft Prose**.
+**Pick one piece → Inspect its evidence → Discuss one decision or draft that piece → Save a checkpoint**. Reopen that checkpoint on the next turn. Combine accepted pieces when the author requests an assembled draft.
 
 ### Mode 0: Target Venue Calibration
 * **Load**: [references/venue-adaptation-and-workflow.md](./references/venue-adaptation-and-workflow.md), [references/ai-conference-craft-and-anti-patterns.md](./references/ai-conference-craft-and-anti-patterns.md), [references/advisor-dialogue-and-revision-protocol.md](./references/advisor-dialogue-and-revision-protocol.md)
@@ -114,12 +123,14 @@ Treat stages as **fluid working modes**, not a rigid one-way assembly line. Re-e
 
 ### Mode 1: Storyline, Claims, Experiment Strategy & Master Framework
 * **Load**: [references/venue-adaptation-and-workflow.md](./references/venue-adaptation-and-workflow.md)
-* **Think Together**: Challenge and sharpen the core gap, hypothesis, and 3–4 load-bearing claims (`CLM-01`..`CLM-04`). For each claim, ask: *what minimum experiment or proof would convince a skeptical reviewer — or falsify us?*
+* **Think Together**: Start from a concrete result or derivation and the closest literature. Record research questions and evidence gaps first. Add a candidate contribution only when a finding supports a specific difference from existing work. For each candidate, identify the evidence that would support, narrow, or overturn it.
 * **Distill**: Update `02_storyline_and_claims.md`, register planned/running experiments (`EXP-XX`) in `03_experiment_ledger.md`, sketch the whole-paper framework in `06_paper_outline/00_master_outline.md`, and list initial reviewer traps in `05_watchouts_and_revisions.md`.
 
 ### Mode 2: Method & Theory Co-Design (Unit 2)
 * **Load**: [references/unit2-methodology-and-theory.md](./references/unit2-methodology-and-theory.md)
 * **Think Together**: Interrogate the conceptual picture ("wall before bricks"), symbol clashes, **why** each component beats simpler alternatives, exact boundary between borrowed techniques and our innovation, and hidden assumptions/failure regimes.
+* **Plan equation presentation**: Sketch the order of equations across the manuscript and the budget for each section. Decide which definitions or results need displays, which details fit inline, and which derivations belong in a referenced appendix. Introduce the notation before readers need it and preserve the mathematical content when reordering or shortening. Check legibility in the target layout.
+* **Plan the supporting material**: Use [the appendix outline](./resources/templates/06_paper_outline/appendix.md) to map main-text claims to longer derivations, reproducibility details, or supporting experiments. Develop and review a single appendix block in its own round when useful, and keep its label and main-text reference in sync.
 * **Distill**: Update `04_method_and_theory_spec.md` and `06_paper_outline/method.md` (including method-specific watchouts and constraints to foreshadow early). **Backward check**: Did formalizing the method expose a gap in our planned experiments (`03_experiment_ledger.md`) or soften a claim (`02_storyline_and_claims.md`)? If yes, run the Backtracking Protocol!
 * **Draft (Only When Requested)**: Draft Method `.tex` applying Unit 2 tense/passive disambiguation, justification frames, and `a`/`the`/adverb hygiene.
 
@@ -128,6 +139,7 @@ Treat stages as **fluid working modes**, not a rigid one-way assembly line. Re-e
 * **Think Together**: Whenever new logs, plots, ablations, or unexpected/negative results arrive:
   1. Record verified metrics, seeds/error bars, and anomalies in `03_experiment_ledger.md` (zero extrapolation!).
   2. Debrief meaning together — separate **Evaluation** (what the numbers mean; never leave "naked numbers"), **Explanation** (why), and **Implication** (what it suggests).
+     For measured pilot results, give the scope once and describe the observation directly. Track unfinished runs in the experiment ledger, and qualify the prose only where the missing evidence affects the claim.
   3. **Auto-Sync Earlier Docs**: Check `02_storyline_and_claims.md`, `04_method_and_theory_spec.md`, and `06_paper_outline/*.md` for anything now outdated. If the adjustment is clear from our discussion, **update the earlier `.md` files directly** and summarize what changed; if a major strategic pivot is needed, discuss the options first and then propagate the agreed update across all affected `.md` files (noting major shifts in `05_watchouts_and_revisions.md`).
   4. Update `06_paper_outline/experiments.md` (and draft `.tex` only when the author wants prose updated).
 
@@ -141,21 +153,21 @@ Treat stages as **fluid working modes**, not a rigid one-way assembly line. Re-e
 * **Think Together**: Revisit early Intro/Title ideas after claims and numbers are verified — resolve every remaining `[NEEDS-REVISION]` tag! Refine:
   - **Introduction**: 4-component funnel, Figure 1 teaser, Present Perfect gap (`little attention has been paid`), polite gap framing, verified Contributions bullets.
   - **Related Work**: Thematic grouping by paradigm/mechanism (no `However`/`On the other hand` tennis match), precise in-clause citation placement.
-  - **Abstract & Title**: Single-paragraph ~150–250 word ICML abstract with verified evaluative numbers; 3 candidate Title Case titles checked for compound-noun ambiguity, prepositions, and scope honesty.
+  - **Abstract & Title**: Once the other sections are written, derive a single-paragraph ~150–250 word ICML abstract from their verified results. Check candidate titles for ambiguity and scope.
 * **Distill & (When Requested) Draft**: Align `06_paper_outline/introduction.md`, `related_work.md`, and `abstract_title.md` before finalizing `.tex`.
 
 ### Mode 6: Critical Mock Review, Language Audit & Venue Delivery Gate
 * **Load**: [references/language-and-grammar-audit.md](./references/language-and-grammar-audit.md), [references/ai-conference-craft-and-anti-patterns.md](./references/ai-conference-craft-and-anti-patterns.md), [references/vocabulary-and-appendices.md](./references/vocabulary-and-appendices.md)
-* **Run Automated Audit**:
+* **Run Automated Audit** from the loaded Skill path (`ADVISOR_SKILL_DIR`) with absolute paths to the writing workspace, manuscript sources (`PAPER_TEX_DIR`), and compiled PDF (`PAPER_PDF`):
   - During active research/discussion (shows open `[TBD]`, `[CITE-NEEDED]`, `[NEEDS-REVISION]`, pending experiments, and style tips without failing):
     ```bash
-    python3 .agents/skills/cs-paper-writing/scripts/audit_paper.py \
-      --workspace ./paper_workspace --tex ./latex --venue ICML --mode draft
+    python3 "$ADVISOR_SKILL_DIR/scripts/audit_paper.py" \
+      --workspace "$PAPER_WORKSPACE" --tex "$PAPER_TEX_DIR" --venue ICML --mode draft
     ```
   - Before final submission (strict gate — exits non-zero on blockers):
     ```bash
-    python3 .agents/skills/cs-paper-writing/scripts/audit_paper.py \
-      --workspace ./paper_workspace --tex ./latex --pdf ./latex/main.pdf --venue ICML --mode submission
+    python3 "$ADVISOR_SKILL_DIR/scripts/audit_paper.py" \
+      --workspace "$PAPER_WORKSPACE" --tex "$PAPER_TEX_DIR" --pdf "$PAPER_PDF" --venue ICML --mode submission
     ```
 * **Advisor Final Walkthrough**: Conduct a harsh simulated venue review + 7-pass language audit in `07_review_and_submission_log.md`, verifying 100% numeric/notation consistency across Title, Abstract, Intro, Tables, Figures, and Appendices.
 
