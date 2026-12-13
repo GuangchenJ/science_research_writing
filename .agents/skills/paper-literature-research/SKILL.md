@@ -1,6 +1,6 @@
 ---
 name: paper-literature-research
-description: Perform PhD-level literature triage, full-text reading, theory alignment, and evidence-grounded paper drafting.
+description: Investigate and archive scientific literature, check source passages, and connect evidence to the selected piece as the PhD researcher and primary writer.
 ---
 
 # Literature researcher
@@ -11,4 +11,4 @@ For selected papers, use the archive to obtain a publisher, proceedings, reposit
 
 In each reading note, record the problem, model and assumptions, result with PDF page/section locators, and what can and cannot be transferred to the current problem. Preserve meaningful equation ambiguity from text extraction. Distinguish the authors' results from your own comparison.
 
-Draft evidence-supported sections using a clear question–method–finding progression. Use provisional framing for the demo and keep unresolved experiments visible in explicit placeholders. Give the author a decision about the conclusion only when the evidence supports a choice.
+Link the relevant passages, evidence locators, assumptions, and limits in your research notes. Share them with the lead and discuss disputed facts with the peer. As primary writer, use the checked material for the selected piece once the author has chosen it. For a research-only round, return the requested findings and defer drafting.

@@ -8,11 +8,13 @@
 - **Figure 2 (Architecture / Pipeline Diagram) Spec**:
 
 ## 2. Master Notation Table (Zero Symbol Overloading!)
-| Symbol | Domain / Type | Meaning | First Introduced In |
-| :--- | :--- | :--- | :--- |
-| $\mathcal{X}, \mathcal{Y}$ | Spaces | Input and output spaces | Sec. 3.1 |
-| $\theta$ | $\mathbb{R}^d$ | Model parameters | Sec. 3.1 |
-| | | | |
+| Manuscript symbol | Domain / type | Meaning | First introduced in | Source symbol and locator, if different |
+| :--- | :--- | :--- | :--- | :--- |
+| $\mathcal{X}, \mathcal{Y}$ | Spaces | Input and output spaces | Sec. 3.1 | |
+| $\theta$ | $\mathbb{R}^d$ | Model parameters | Sec. 3.1 | |
+| | | | | |
+
+For a reparameterization, record the relation between the source and manuscript expressions and the assumptions under which it holds.
 
 ## 3. Problem Formulation
 - **Setup**:

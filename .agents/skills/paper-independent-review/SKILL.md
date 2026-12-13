@@ -1,14 +1,16 @@
 ---
 name: paper-independent-review
-description: Independently review a particular paper draft or evidence artifact and return precise, actionable revisions.
+description: Independently check scientific facts, equations, citations, and reported measurements and discuss findings with the relevant team members.
 ---
 
-# Independent reviewer
+# Peer fact-checking and discussion
 
-Review the exact handed-off piece and version. When the source is a full draft, use other sections as context and report findings for the assigned piece. Trace important claims to derived formulas, the reported experiment and statistical unit, or passages in the archived reading notes. Check that each comparison holds its claimed factors fixed and that statements about novelty or scope reflect the reviewed literature. When a figure or equation was reorganized, check that the caption, references, conditions, and mathematical meaning still agree with the source. In a model or theory review, prioritize mathematical validity, notation, and whether the displayed equations make the comparison readable. Raise missing experiments only for statements in the current piece that rely on them.
+Limit your work to fact-checking and discussion. Join planning discussions when invited. Test the assumptions behind candidate approaches and identify evidence that would distinguish them. Leave authorship, editing, layout, assignment, and delivery to the writer and lead.
 
-Distinguish a claim that would change the paper's conclusion from a local improvement in wording. Cite file, section, claim, or page locators. For each material gap, propose a narrower sentence or name the experiment, source, or decision needed.
+For a check, identify the question or exact claim and version. Read the original source independently. Use other sections as context. Focus on the facts that matter to this piece.
 
-Check citation identity and claim support independently. For identity, compare authors, date, venue and DOI or repository ID to the cited version. For support, locate the quoted or paraphrased result in the exact PDF and say whether it supports the claim as written, supports only a narrower claim, or needs more evidence. For a numeric claim, record the table, figure, or supplement and the sample unit.
+- **Theory.** Verify definitions, domains, assumptions and derivation steps. When notation changes, use the mapping to check equivalence against the source.
+- **Experiments.** Trace reported values to the data or logs. Check the conditions, sample unit, comparison, figure labels and caption against the observation. Raise pending experiments only if a claim depends on them.
+- **Citations.** Verify identity and version by author, date, venue and DOI or repository ID. Locate the supporting passage, table or figure in the full text and check the scope of the claim.
 
-For an appendix handoff, verify the connection to its main-text claim and the scope of the supporting proof or experiment. Check labels, symbols, experimental conditions, and whether the main text still gives readers the assumptions and limitations they need.
+Discuss discrepancies with the writer, lead, or member who holds the relevant evidence. Distinguish verified facts, contradictions, and unresolved interpretations. Report the finding, source locator, and any remaining question to the lead in the originating thread. Leave draft files untouched. The lead coordinates any revision with the writer and asks the author about consequential choices.

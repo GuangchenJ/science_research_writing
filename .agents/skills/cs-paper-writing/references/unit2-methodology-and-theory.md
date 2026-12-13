@@ -67,7 +67,8 @@ Ambiguous adverb clusters create **hidden errors** that look grammatically corre
 
 ### 2.4 Units & Notation Hygiene
 - Put a space between numbers and SI units (`10 ms`, `32 GB`, `0.5 s`); SI symbols do not take a trailing period (p. 62).
-- Never overload a symbol across sections; verify every variable against `04_method_and_theory_spec.md`.
+- Keep each recurring symbol's meaning stable across sections. Use the notation table in `04_method_and_theory_spec.md` to connect manuscript symbols to the source derivation.
+- When the notes expand a shared term in several formulas, try naming that term once if it is meaningful to the reader. For example, in comparing $f(x)+\eta(g(x)+h(x))$ and $f(x)+\eta(g(x)-h(x))$, introducing $b(x)=f(x)+\eta g(x)$ can make the differing terms $\pm\eta h(x)$ immediately visible. Define $b$ near the comparison and check the compact forms by substitution. Keep the expanded forms with their assumptions in the detailed notes. This is a manuscript presentation technique.
 
 ---
 

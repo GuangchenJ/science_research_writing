@@ -96,7 +96,7 @@ Writing models, grammar principles, and vocabulary classifications are distilled
 
 ## Multica paper team
 
-Use [multica-paper-team](.agents/skills/multica-paper-team/SKILL.md) as the shared writing Skill. The import archive contains guides for the lead, researcher, independent reviewer, and operations assistant, plus the writing advisor's references and templates. Use the same Skill across projects and squads. It defines how to work incrementally from a Multica Issue and deliver each piece back to the same discussion.
+Use [multica-paper-team](.agents/skills/multica-paper-team/SKILL.md) as the shared writing Skill. The lead sets direction, reviews the draft, lightly edits where useful, and delivers the piece. The PhD researcher is the primary writer and handles literature, evidence notes, drafting, and substantive revisions. The peer independently checks facts and discusses findings with the team. The operations assistant handles bounded chores. Use the same Skill across projects and squads. It defines how to work incrementally from a Multica Issue and deliver each piece back to the same discussion.
 
 ### Import into Multica Cloud
 
